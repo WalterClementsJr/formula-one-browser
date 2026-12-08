@@ -1,0 +1,33 @@
+import { svelteDevtools } from '@sveltejs/vite-devtools-svelte';
+import { enhancedImages } from '@sveltejs/enhanced-img';
+import adapter from '@sveltejs/adapter-node';
+import { sveltekit } from '@sveltejs/kit/vite';
+import { defineConfig } from 'vite';
+
+export default defineConfig({
+	plugins: [
+		svelteDevtools(),
+		enhancedImages(),
+		sveltekit({
+			compilerOptions: {
+				// Force runes mode for the project, except for libraries. Can be removed in svelte 6.
+				runes: ({ filename }) =>
+					filename.split(/[/\\]/).includes('node_modules') ? undefined : true
+			},
+			adapter: adapter({
+				// default options are shown. On some platforms
+				// these options are set automatically — see below
+				pages: 'build',
+				assets: 'build',
+				fallback: '404.html',
+				precompress: false,
+				strict: true,
+			}),
+      paths: {
+				base: process.argv.includes('dev') ? '' : process.env.BASE_PATH
+			},
+		})
+	],
+	devtools: { apply: 'serve', clientAuth: true }
+});
+
