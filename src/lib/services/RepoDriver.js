@@ -1,12 +1,20 @@
-import { DB_PATH } from '#lib';
-import Database from 'better-sqlite3';
+import { DB } from '#lib';
 
-export async function getAll() {
-	const db = new Database(DB_PATH, {
-		readonly: true,
-		verbose: console.log
-	});
-	const stmt = db.prepare('SELECT * FROM driver');
-	let res = stmt.all();
-	return res;
+class RepoDriver {
+	constructor(db) {
+		this.db = db;
+	}
+
+	async getAll() {
+		const stmt = this.db.prepare('SELECT * FROM driver');
+		return stmt.all();
+	}
+
+	async getById(id) {
+		const stmt = this.db.prepare('SELECT * FROM driver WHERE id=?');
+		return stmt.get(id);
+	}
 }
+
+const repoDriver = new RepoDriver(DB);
+export { repoDriver };

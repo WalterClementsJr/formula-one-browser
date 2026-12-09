@@ -1,6 +1,8 @@
 // src/routes/drivers/+page.server.js
-import { getAll } from '#lib/services/RepoDriver.js';
+import { repoDriver } from '#lib/services/RepoDriver.js';
+
+export const prerender = true;
 
 export async function load() {
-	return { drivers: await getAll() };
+	return { drivers: await repoDriver.getAll() };
 }
