@@ -8,7 +8,7 @@
 <ul>
 	{#each drivers as driver}
 		<li>
-    <a target=_blank href="./{driver.id}">
+    <a href="{driver.id}">
       <b>{driver.name}</b></a> - {driver.abbreviation}
     </li>
 	{/each}
