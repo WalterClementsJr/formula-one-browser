@@ -5,27 +5,41 @@ class RepoRace {
 		this.db = db;
 	}
 
-	async getAll() {
-		const stmt = this.db.prepare('SELECT * FROM driver');
-		return stmt.all();
+	// pole and winner of the race
+	async getWinnersInRace(raceId) {
+		const st = this.db.prepare(`
+      select
+      d.*
+      from race r
+      join race_data rd on rd.race_id = r.id
+      join driver d on d.id = rd.driver_id
+      where r.year =2026
+        and (rd.type='RACE_RESULT' or rd.type='QUALIFYING_RESULT')
+        and rd.position_display_order=1
+        and rd.race_id = 1172
+      `);
+
+		return st.all(raceId);
 	}
 
-	async getAllRacesInYear(year) {
-		const stmt = this.db.prepare(`
-      SELECT *
-      FROM race
-      where year=?
+	async getGrandPrixCalendarInYear(year) {
+		const st = this.db.prepare(`
+      select
+      r.*
+      from race r
+      where r.year =?
+      order by r.round
     `);
-		return stmt.all(year);
+		return st.all(year);
 	}
 
 	async getRaceData(id, type) {
-		const stmt = this.db.prepare(`
+		const st = this.db.prepare(`
       SELECT * FROM race_data
       WHERE race_id=?
       and type=?;
     `);
-		return stmt.all(id, type);
+		return st.all(id, type);
 	}
 }
 
