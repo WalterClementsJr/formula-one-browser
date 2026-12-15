@@ -1,14 +1,17 @@
 <script>
   import { page } from '$app/state';
   import Country from '#lib/components/Country.svelte';
+	import Driver from '#lib/components/Driver.svelte';
 
   const year = $derived(page.params.year);
   const {data} = $props();
 
   const {races, entries} = $derived(data);
-  console.log(races[0])
 </script>
 
+<svelte:head>
+	<title>{page.data.title}</title>
+</svelte:head>
 
 <h2>Entries</h2>
 
@@ -38,7 +41,8 @@
       <td>{entry.chassis_full_name}</td>
       <td>
         {#each entry.drivers as driver}
-          <Country country={driver.country_name} alpha2={driver.alpha2_code} />{driver.name} <br/>
+          <Driver driver={driver} />
+          <br/>
         {/each}
       </td>
     </tr>
@@ -75,4 +79,12 @@
 
 </tbody>
 </table>
+
+<h2>Results and standings</h2>
+
+<h3>Grand Prix</h3>
+
+<h3>World Drivers' Championship standings</h3>
+
+<h3>World Constructors' Championship standings</h3>
 

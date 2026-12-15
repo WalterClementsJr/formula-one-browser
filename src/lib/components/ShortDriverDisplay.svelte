@@ -1,7 +1,6 @@
 <!-- Show short description -->
 <script>
-	import Country from "./Country.svelte";
-
+import Country from "./Country.svelte";
 
 const {driver} = $props();
 
@@ -21,15 +20,13 @@ let desc = $derived.by(() => {
     }
     return parts.join(', ');
 });
-
 </script>
-
 
 <div class="popup" aria-hidden="false" style="">
 
-<div class="mwe-popups-container">
-  <a class="mwe-popups-discreet">
-    <img class="mwe-popups-thumbnail" src="">
+<div class="">
+  <a class="">
+    <img class="" src="">
   </a>
   <p><b>{driver.name}</b>,
     from <Country alpha2={driver.alpha2_code} country={driver.country_name} />

@@ -21,7 +21,7 @@ const getCalendar = async function (year) {
 		// update data for presentation
 		await Promise.all(
 			races.map(async (race) => {
-				race.official_name = race.official_name.replace('Formula 1', '');
+				race.official_name = race.official_name.replace('Formula 1', '').replace(year, '').trim();
 				race.date = Utils.dateFormat(race.date);
 				race.circuit = await repoMisc.getCircuit(race.circuit_id);
 			})
@@ -32,9 +32,8 @@ const getCalendar = async function (year) {
 
 export async function load({ params }) {
 	return {
+		title: `${params.year} Forumla One season`,
 		entries: await getEntrantsAndDriversFromSeason(params.year),
-		races: await getCalendar(params.year) // raceResult: repoRace.getRaceData(params.raceId, RACE_TYPE.RACE_RESULT),
-		// qualifyingResult: repoRace.getRaceData(params.raceId, RACE_TYPE.RACE_RESULT),
-		// sprintResult: repoRace.getRaceData(params.raceId, RACE_TYPE.FREE_PRACTICE_3_RESULT)
+		races: await getCalendar(params.year)
 	};
 }
