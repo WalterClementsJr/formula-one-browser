@@ -1,10 +1,7 @@
 <script>
-let show = $state(false);
-
-
+let {html} = $props();
 </script>
 
-
-<div>
-
+<div class="hover-container">
+  {@html html}
 </div>

@@ -22,17 +22,19 @@ let desc = $derived.by(() => {
 });
 </script>
 
-<div class="popup" aria-hidden="false" style="">
+<div class="tooltip-card">
 
 <div class="">
-  <a class="">
-    <img class="" src="">
+  <a>
+    <img class="tooltip-image"src="/imgs/{driver.id}.jpg" style="">
   </a>
+  <div class="tooltip-text">
   <p><b>{driver.name}</b>,
     from <Country alpha2={driver.alpha2_code} country={driver.country_name} />
     {driver.country} currently racing for .<br/>
   {desc}
   </p>
+  </div>
 </div>
 
 </div>
