@@ -1,13 +1,13 @@
 <script>
-	import DriverPopup from '#lib/components/DriverPopup.svelte';
+	import ShortDriverDisplay from '#lib/components/ShortDriverDisplay.svelte';
 
-	let { data } = $props();
+	const { data } = $props();
 	const driver = $derived(data.driver);
 </script>
 
 <div>
 
-<DriverPopup driver={driver} />
+<ShortDriverDisplay driver={driver} />
 
 </div>
 
