@@ -7,7 +7,7 @@ let {driver} = $props();
 let hover = $state(false);
 let html = $state();
 
-$inspect(hover);
+$inspect(hover, html);
 
 let timer;
 
@@ -25,7 +25,7 @@ const handleMouseLeave = () => {
 }
 
 $effect(async () => {
-  if (hover) {
+  if (hover && html === undefined) {
     html = await getDriverShortPage(driver.id);
   }
 });
@@ -44,7 +44,6 @@ const getDriverShortPage = async function(id) {
 }
 
 </script>
-
 
 <style>
 
