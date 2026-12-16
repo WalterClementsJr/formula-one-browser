@@ -1,6 +1,6 @@
 <script>
 import Country from "#lib/components/Country.svelte"
-	import CustomTooltip from "./CustomTooltip.svelte";
+import CustomTooltip from "./CustomTooltip.svelte";
 
 let {driver} = $props();
 
@@ -15,7 +15,7 @@ const handleMouseEnter = () => {
   clearTimeout(timer);
   timer = setTimeout(() => {
     hover = true;
-  }, 300);
+  }, 400);
 }
 
 const handleMouseLeave = () => {
@@ -35,7 +35,6 @@ const getDriverShortPage = async function(id) {
     if (!res.ok) {
       return `<h1>No Data</h1>`;
     }
-    console.log("fetched", driver.id);
     return res.text();
   }).catch((err) => {
     console.err(err);
@@ -62,7 +61,7 @@ const getDriverShortPage = async function(id) {
   max-width: 240px;
   padding: 6px 10px;
   border-radius: 4px;
-  background-color: #fefefe;
+  background-color: #ffffff;
   color: black;
   font-size: 0.8rem;
   line-height: 1.4;
@@ -108,10 +107,9 @@ const getDriverShortPage = async function(id) {
   onmouseleave={() => ( handleMouseLeave() )}
 >
 
-<div class="tooltip-wrapper">
-
 <Country country={driver.country_name} alpha2={driver.alpha2_code} />
 
+<div class="tooltip-wrapper">
 <a id="trigger-{driver.id}" href="" class="tooltip-trigger" aria-describedby="tooltip-{driver.id}">{driver.name}</a>
 
 <div id="tooltip-{driver.id}" role='tooltip' class="tooltip-box">
@@ -119,7 +117,6 @@ const getDriverShortPage = async function(id) {
 </div>
 
 {#if hover == true}
-ok
 {/if}
 
 </div>

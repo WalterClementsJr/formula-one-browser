@@ -2,7 +2,7 @@
 <script>
 import Country from "./Country.svelte";
 
-const {driver} = $props();
+const {driver, imageSrc} = $props();
 
 let desc = $derived.by(() => {
   // show championships, wins, poles, or podiums
@@ -26,13 +26,18 @@ let desc = $derived.by(() => {
   }
   return ""
 });
+
 </script>
 
 <div class="tooltip-card">
 
 <div class="">
   <a>
-    <img class="tooltip-image"src="/imgs/{driver.id}.jpg" style="">
+    <img
+      class="tooltip-image"
+      src={imageSrc}
+      alt="{driver.name}"
+    >
   </a>
   <div class="tooltip-text">
   <p><b>{driver.name}</b>,
