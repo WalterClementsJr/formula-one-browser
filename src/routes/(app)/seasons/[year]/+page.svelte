@@ -1,12 +1,14 @@
 <script>
-  import { page } from '$app/state';
-  import Country from '#lib/components/Country.svelte';
-	import Driver from '#lib/components/Driver.svelte';
 
-  const year = $derived(page.params.year);
-  const {data} = $props();
+import { page } from '$app/state';
+import Country from '#lib/components/Country.svelte';
+import Driver from '#lib/components/Driver.svelte';
 
-  const {races, entries} = $derived(data);
+const year = $derived(page.params.year);
+const {data} = $props();
+
+const {races, entries} = $derived(data);
+
 </script>
 
 <svelte:head>
@@ -20,6 +22,7 @@
 
   <thead>
     <tr>
+      <th scope="col">No.</th>
       <th scope="col">Entrant</th>
       <th scope="col">Constructor</th>
       <th scope="col">Chassis</th>
@@ -29,9 +32,10 @@
 
   <tbody>
 
-    {#each entries as entry}
+    {#each entries as entry, index}
 
     <tr>
+      <td>{index+1}</td>
       <td>
         <div>
           <Country country= {entry.country_name} alpha2={entry.alpha2_code} /> {entry.entrant_name}
