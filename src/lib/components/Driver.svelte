@@ -1,4 +1,5 @@
 <script>
+import { resolve } from '$app/paths';
 import Country from "#lib/components/Country.svelte"
 import CustomTooltip from "./CustomTooltip.svelte";
 
@@ -7,21 +8,28 @@ let {driver} = $props();
 let hover = $state(false);
 let html = $state();
 
-$inspect(hover, html);
-
 let timer;
 
 const handleMouseEnter = () => {
   clearTimeout(timer);
   timer = setTimeout(() => {
     hover = true;
+    timer = null;
   }, 400);
 }
 
 const handleMouseLeave = () => {
   clearTimeout(timer);
+  timer = setTimeout(() => {
+    hover = false;
+    timer = null;
+  }, 400);
+}
+
+const handleTooltipEnter = () => {
+  clearTimeout(timer);
   timer = null;
-  hover = false;
+  hover = true;
 }
 
 $effect(async () => {
@@ -46,49 +54,28 @@ const getDriverShortPage = async function(id) {
 
 <style>
 
+:global{
+
 .tooltip-wrapper {
-  position: relative;
   display: inline-block;
 }
 
-.tooltip-box {
-  position: absolute;
-  top: 50%;
-  left: calc(100% + 8px);
-  transform: translateY(-50%);
-  z-index: 10;
-  width: max-content;
-  max-width: 240px;
-  padding: 6px 10px;
-  border-radius: 4px;
-  background-color: #ffffff;
-  color: black;
-  font-size: 0.8rem;
-  line-height: 1.4;
-  pointer-events: none;
-  opacity: 0;
-  visibility: hidden;
-  transition: opacity 0.15s ease, visibility 0.15s ease;
-}
-
-.tooltip-wrapper:hover .tooltip-box,
-.tooltip-wrapper:focus-within .tooltip-box {
-  opacity: 1;
-  visibility: visible;
-}
-
-:global{
-
 .tooltip-card {
-  width: 400px;           /* fixed */
-  max-height: 400px;      /* content scrolls */
+  width: 100%;
+  max-width: 100%;
+  max-height: 400px;
+  box-sizing: border-box;
   display: flex;
   gap: 12px;
   padding: 12px;
 }
+
 .tooltip-image {
-  width: 300px;
-  height: 300px;
+  width: min(300px, 100%);
+  max-width: 100%;
+  max-height: 300px;
+  height: auto;
+  aspect-ratio: 1;
   flex-shrink: 0;
   object-fit: cover;
 }
@@ -102,24 +89,27 @@ const getDriverShortPage = async function(id) {
 
 </style>
 
-<div
-  onmouseenter={() => ( handleMouseEnter() )}
-  onmouseleave={() => ( handleMouseLeave() )}
->
+<div>
 
 <Country country={driver.country_name} alpha2={driver.alpha2_code} />
 
 <div class="tooltip-wrapper">
-<a id="trigger-{driver.id}" href="" class="tooltip-trigger" aria-describedby="tooltip-{driver.id}">{driver.name}</a>
-
-<div id="tooltip-{driver.id}" role='tooltip' class="tooltip-box">
-  <CustomTooltip html={html} />
+  <a
+    href={resolve('/driverspreview/[driverId]', { driverId: driver.id })}
+    class="tooltip-trigger"
+    aria-describedby="tooltip-{driver.id}"
+    onmouseenter={handleMouseEnter}
+    onmouseleave={handleMouseLeave}
+    onfocusin={handleMouseEnter}
+    onfocusout={handleMouseLeave}
+  >{driver.name}</a>
+  <CustomTooltip
+    eid="tooltip-{driver.id}"
+    html={html}
+    visible={hover}
+    onTooltipEnter={handleTooltipEnter}
+    onTooltipLeave={handleMouseLeave}
+  />
 </div>
 
-{#if hover == true}
-{/if}
-
 </div>
-
-</div>
-

@@ -32,13 +32,12 @@ let desc = $derived.by(() => {
 <div class="tooltip-card">
 
 <div class="">
-  <a>
-    <img
-      class="tooltip-image"
-      src={imageSrc}
-      alt="{driver.name}"
-    >
-  </a>
+
+  <img
+    class="tooltip-image"
+    src={imageSrc}
+    alt="{driver.name}"
+  >
   <div class="tooltip-text">
   <p><b>{driver.name}</b>,
     from <Country alpha2={driver.alpha2_code} country={driver.country_name} />
