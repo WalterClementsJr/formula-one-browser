@@ -10,7 +10,7 @@
 <nav>
 	<a href="/">Home</a>
 	<a href="/drivers">Drivers</a>
-	<a href="/seasons/2026">Seasons</a>
+	<a href="/seasons">Seasons</a>
 </nav>
 
 {@render children()}
