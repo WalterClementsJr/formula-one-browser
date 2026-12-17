@@ -1,10 +1,9 @@
 <script>
-	let { html, eid, visible, onTooltipEnter, onTooltipLeave } = $props();
+	let { anchor, id, open, onEnter, onLeave, children } = $props();
 
 	let root;
 
 	const positionTooltip = () => {
-		const anchor = root?.parentElement?.querySelector('.tooltip-trigger');
 		if (!root || !anchor) return;
 
 		const margin = 8;
@@ -28,14 +27,17 @@
 	};
 
 	$effect(() => {
-		if (!visible || html === undefined) return;
+		if (!open || !anchor || !root) return;
 
 		const frame = requestAnimationFrame(positionTooltip);
+		const observer = new ResizeObserver(positionTooltip);
+		observer.observe(root);
 		window.addEventListener('resize', positionTooltip);
 		window.addEventListener('scroll', positionTooltip, true);
 
 		return () => {
 			cancelAnimationFrame(frame);
+			observer.disconnect();
 			window.removeEventListener('resize', positionTooltip);
 			window.removeEventListener('scroll', positionTooltip, true);
 		};
@@ -43,16 +45,15 @@
 </script>
 
 <div
-	id={eid}
+	{id}
 	bind:this={root}
 	role="tooltip"
 	class="tooltip-box"
-	class:open={visible && html !== undefined}
-	onmouseenter={onTooltipEnter}
-	onmouseleave={onTooltipLeave}
+	class:open
+	onmouseenter={onEnter}
+	onmouseleave={onLeave}
 >
-	<!-- eslint-disable-next-line svelte/no-at-html-tags -- This HTML is rendered by our own Svelte endpoint. -->
-	{@html html ?? ''}
+	{@render children?.()}
 </div>
 
 <style>

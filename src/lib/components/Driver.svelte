@@ -7,6 +7,7 @@ let {driver} = $props();
 
 let hover = $state(false);
 let html = $state();
+let trigger = $state();
 
 let timer;
 
@@ -95,6 +96,7 @@ const getDriverShortPage = async function(id) {
 
 <div class="tooltip-wrapper">
   <a
+    bind:this={trigger}
     href={resolve('/driverspreview/[driverId]', { driverId: driver.id })}
     class="tooltip-trigger"
     aria-describedby="tooltip-{driver.id}"
@@ -104,12 +106,15 @@ const getDriverShortPage = async function(id) {
     onfocusout={handleMouseLeave}
   >{driver.name}</a>
   <CustomTooltip
-    eid="tooltip-{driver.id}"
-    html={html}
-    visible={hover}
-    onTooltipEnter={handleTooltipEnter}
-    onTooltipLeave={handleMouseLeave}
-  />
+    anchor={trigger}
+    id="tooltip-{driver.id}"
+    open={hover}
+    onEnter={handleTooltipEnter}
+    onLeave={handleMouseLeave}
+  >
+    <!-- eslint-disable-next-line svelte/no-at-html-tags -- This HTML is rendered by our own Svelte endpoint. -->
+    {@html html ?? ''}
+  </CustomTooltip>
 </div>
 
 </div>
