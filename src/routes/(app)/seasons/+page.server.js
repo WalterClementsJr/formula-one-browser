@@ -5,5 +5,5 @@ let seasons = [];
 seasons = await repoSeason.getAllSeasons();
 
 export async function load() {
-	return { seasons };
+  return { seasons };
 }

@@ -1,18 +1,18 @@
 import { DB } from '#lib';
 
 class RepoSeason {
-	/**
-	 * @param {BetterSqlite3.Database} db - database
-	 *
-	 */
-	constructor(db) {
-		/**
-		 * @type {BetterSqlite3.Database}
-		 */
-		this.db = db;
-	}
-	async getDriverOfEntrantYear(entrantId, year) {
-		const stmt = this.db.prepare(`
+  /**
+   * @param {BetterSqlite3.Database} db - database
+   *
+   */
+  constructor(db) {
+    /**
+     * @type {BetterSqlite3.Database}
+     */
+    this.db = db;
+  }
+  async getDriverOfEntrantYear(entrantId, year) {
+    const stmt = this.db.prepare(`
       select
       d.*,
       c.alpha2_code,
@@ -25,25 +25,25 @@ class RepoSeason {
       and se.entrant_id = @entrantId
       and sed.test_driver=false
     `);
-		return stmt.all({ year, entrantId });
-	}
+    return stmt.all({ year, entrantId });
+  }
 
-	async getNLatestSeasons(limit) {
-		const stmt = this.db.prepare(`
+  async getNLatestSeasons(limit) {
+    const stmt = this.db.prepare(`
       select * from season se limit ?
     `);
-		return stmt.all(limit);
-	}
+    return stmt.all(limit);
+  }
 
-	async getAllSeasons() {
-		const stmt = this.db.prepare(`
+  async getAllSeasons() {
+    const stmt = this.db.prepare(`
       select * from season se
     `);
-		return stmt.all();
-	}
+    return stmt.all();
+  }
 
-	async getEntrantDataInSeason(year) {
-		const stmt = this.db.prepare(`
+  async getEntrantDataInSeason(year) {
+    const stmt = this.db.prepare(`
       select
       e.id as 'entrant_id',
       e.name as 'entrant_name',
@@ -63,8 +63,8 @@ class RepoSeason {
       join chassis on chassis.id=sec.chassis_id
       where se.year=?
     `);
-		return stmt.all(year);
-	}
+    return stmt.all(year);
+  }
 }
 
 const repoSeason = new RepoSeason(DB);

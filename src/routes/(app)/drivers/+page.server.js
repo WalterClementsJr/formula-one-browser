@@ -4,5 +4,5 @@ import { repoDriver } from '#lib/services/RepoDriver.js';
 export const prerender = true;
 
 export async function load() {
-	return { drivers: await repoDriver.getAll() };
+  return { drivers: await repoDriver.getAll() };
 }

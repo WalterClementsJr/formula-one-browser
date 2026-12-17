@@ -1,19 +1,19 @@
 import { DB } from '#lib';
 
 class RepoMisc {
-	/**
-	 * @param {BetterSqlite3.Database} db - database
-	 *
-	 */
-	constructor(db) {
-		/**
-		 * @type {BetterSqlite3.Database}
-		 */
-		this.db = db;
-	}
+  /**
+   * @param {BetterSqlite3.Database} db - database
+   *
+   */
+  constructor(db) {
+    /**
+     * @type {BetterSqlite3.Database}
+     */
+    this.db = db;
+  }
 
-	async getCircuit(circuitId) {
-		const stmt = this.db.prepare(`
+  async getCircuit(circuitId) {
+    const stmt = this.db.prepare(`
       select
       c.*,
       co.alpha2_code,
@@ -22,8 +22,8 @@ class RepoMisc {
       join country co on c.country_id = co.id
       where c.id=?
     `);
-		return stmt.get(circuitId);
-	}
+    return stmt.get(circuitId);
+  }
 }
 
 const repoMisc = new RepoMisc(DB);
