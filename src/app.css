@@ -1,0 +1,85 @@
+a {
+  text-decoration: none;
+}
+
+.tooltip-wrapper {
+  display: inline-block;
+}
+
+.tooltip-card {
+  width: 100%;
+  max-width: 100%;
+  max-height: 400px;
+  box-sizing: border-box;
+  display: flex;
+  gap: 12px;
+  padding: 12px;
+}
+
+.tooltip-image {
+  width: min(300px, 100%);
+  max-width: 100%;
+  max-height: 300px;
+  height: auto;
+  aspect-ratio: 1;
+  flex-shrink: 0;
+  object-fit: cover;
+}
+
+.tooltip-text {
+  flex: 1;
+  min-width: 0;
+}
+
+.data-table {
+  width: 100%;
+  min-width: 680px;
+  color: #000;
+  vertical-align: middle;
+  border-collapse: collapse;
+}
+
+.data-table caption {
+  padding: 1rem;
+  font-weight: bold;
+  text-align: center;
+}
+
+.data-table th {
+  padding: 0.5rem 0.3rem;
+  background: #d9d9d9;
+  font-size: 1rem;
+  text-align: center;
+  text-transform: uppercase;
+  white-space: nowrap;
+  border: 1px solid gray;
+}
+
+.data-table td {
+  border: 1px solid gray;
+  padding: 0.2rem 0.3rem;
+}
+
+.data-table.numbered td:first-child {
+  text-align: center;
+}
+
+.data-table tbody tr:hover {
+  background: #d5d5d5;
+}
+
+.data-table td:first-child {
+  color: black;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
+}
+
+@media (max-width: 720px) {
+  .data-table {
+    font-size: 0.875rem;
+  }
+
+  .data-table th {
+    padding: 0.2rem 0.75rem;
+  }
+}

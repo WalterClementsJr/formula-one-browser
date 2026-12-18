@@ -13,17 +13,37 @@ class RepoSeason {
   }
   async getDriverOfEntrantYear(entrantId, year) {
     const stmt = this.db.prepare(`
+      with dnumber as (
+        select
+        * from (
+          select
+          driver_id,
+          driver_number,
+          count(driver_number) as count,
+          row_number() over (partition by rd.driver_id order by rd.driver_number) as rn
+          from race_data rd
+          join race r on r.id=rd.race_id
+          where r.year=@year
+          group by driver_number
+          order by driver_id
+        ) as t
+        where t.rn=1
+      )
+
       select
       d.*,
       c.alpha2_code,
-      c.name as "country_name"
+      c.name as "country_name",
+      sed.rounds_text,
+      dnumber.driver_number
       from season_entrant se
       join season_entrant_driver sed on se.entrant_id = sed.entrant_id and sed.year=se.year
       join driver d on d.id = sed.driver_id
+      join dnumber on dnumber.driver_id = sed.driver_id
       join country c on c.id = d.nationality_country_id
       where se.year = @year
       and se.entrant_id = @entrantId
-      and sed.test_driver=false
+      and sed.rounds_text is not null
     `);
     return stmt.all({ year, entrantId });
   }

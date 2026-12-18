@@ -10,7 +10,7 @@ export class Utils {
     // Custom options
     return new Intl.DateTimeFormat('en-US', {
       year: 'numeric',
-      month: 'long',
+      month: 'short',
       day: 'numeric',
     }).format(new Date(date));
   }

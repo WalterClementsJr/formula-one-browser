@@ -54,7 +54,7 @@
   };
 </script>
 
-<div>
+<div class="driver-name">
   <Country country={driver.country_name} alpha2={driver.alpha2_code} />
 
   <div class="tooltip-wrapper">
@@ -85,33 +85,8 @@
 
 <style>
   :global {
-    .tooltip-wrapper {
-      display: inline-block;
-    }
-
-    .tooltip-card {
-      width: 100%;
-      max-width: 100%;
-      max-height: 400px;
-      box-sizing: border-box;
-      display: flex;
-      gap: 12px;
-      padding: 12px;
-    }
-
-    .tooltip-image {
-      width: min(300px, 100%);
-      max-width: 100%;
-      max-height: 300px;
-      height: auto;
-      aspect-ratio: 1;
-      flex-shrink: 0;
-      object-fit: cover;
-    }
-
-    .tooltip-text {
-      flex: 1;
-      min-width: 0; /* allows text truncation */
+    .driver-name {
+      white-space: nowrap;
     }
   }
 </style>

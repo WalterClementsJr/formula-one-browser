@@ -1,88 +1,102 @@
 <script>
+  import { page } from '$app/state';
+  import Country from '#lib/components/Country.svelte';
+  import Driver from '#lib/components/Driver.svelte';
 
-import { page } from '$app/state';
-import Country from '#lib/components/Country.svelte';
-import Driver from '#lib/components/Driver.svelte';
+  const year = $derived(page.params.year);
 
-const year = $derived(page.params.year);
-const {data} = $props();
-
-const {races, entries} = $derived(data);
-
+  const { data } = $props();
+  const { races, entries } = $derived(data);
 </script>
 
 <svelte:head>
-	<title>{page.data.title}</title>
+  <title>{page.data.title}</title>
 </svelte:head>
 
 <h2>Entries</h2>
 
-<table>
-  <caption>Teams and drivers that are contracted in the {year} World Championship</caption>
+<div class="table-scroll">
+  <table class="data-table numbered">
+    <caption>Contracted teams and drivers in the {year} World Championship</caption>
 
-  <thead>
-    <tr>
-      <th scope="col">No.</th>
-      <th scope="col">Entrant</th>
-      <th scope="col">Constructor</th>
-      <th scope="col">Chassis</th>
-      <th scope="col">Drivers</th>
-    </tr>
-  </thead>
+    <thead>
+      <tr>
+        <th rowspan="2" scope="col"></th>
+        <th rowspan="2" scope="col">Entrant</th>
+        <th rowspan="2" scope="col">Constructor</th>
+        <th rowspan="2" scope="col">Chassis</th>
+        <th scope="col" colspan="3">Drivers</th>
+      </tr>
+      <tr>
+        <th>No.</th>
+        <th>Name</th>
+        <th>Rounds</th>
+      </tr>
+    </thead>
 
-  <tbody>
-
-    {#each entries as entry, index}
-
-    <tr>
-      <td>{index+1}</td>
-      <td>
-        <div>
-          <Country country= {entry.country_name} alpha2={entry.alpha2_code} /> {entry.entrant_name}
-        </div>
-      </td>
-      <td>{entry.constructor_full_name}</td>
-      <td>{entry.chassis_full_name}</td>
-      <td>
-        {#each entry.drivers as driver}
-          <Driver driver={driver} />
-          <br/>
-        {/each}
-      </td>
-    </tr>
-
-    {/each}
-
-  </tbody>
-
-</table>
+    <tbody>
+      {#each entries as entry, index}
+        <tr>
+          <td>{index + 1}</td>
+          <td>
+            <div>
+              <Country country={entry.country_name} alpha2={entry.alpha2_code} />
+              {entry.entrant_name}
+            </div>
+          </td>
+          <td>{entry.constructor_full_name}</td>
+          <td>{entry.chassis_full_name}</td>
+          <td>
+            {#each entry.drivers as driver}
+              <span>{driver.driver_number}</span><br />
+            {/each}
+          </td>
+          <td>
+            {#each entry.drivers as driver}
+              <Driver {driver} />
+            {/each}
+          </td>
+          <td>
+            {#each entry.drivers as driver}
+              <span>{driver.rounds_text}</span><br />
+            {/each}
+          </td>
+        </tr>
+      {/each}
+    </tbody>
+  </table>
+</div>
 
 <h2>Calendar</h2>
 
-<table>
-<thead>
-<tr>
-  <th>Round</th>
-  <th>Grand Prix</th>
-  <th>Circuit</th>
-  <th>Date</th>
-</tr>
-</thead>
+<div>
+  <table class="data-table numbered">
+    <thead>
+      <tr>
+        <th>Round</th>
+        <th>Grand Prix</th>
+        <th>Circuit</th>
+        <th>Date</th>
+      </tr>
+    </thead>
 
-<tbody>
-
-  {#each races as race }
-    <tr></tr>
-    <tr>
-      <td>{race.round}</td>
-      <td><a href="/races/{race.id}">{race.official_name}</a></td>
-      <td><span><Country country={race.circuit.country_name} alpha2={race.circuit.alpha2_code}/> {race.circuit.full_name}, {race.circuit.place_name}</span></td>
-      <td>{race.date}</td>
-    </tr>
-  {/each}
-
-</tbody>
-</table>
+    <tbody>
+      {#each races as race}
+        <tr>
+          <td>{race.round}</td>
+          <td><a href="/races/{race.id}">{race.official_name}</a></td>
+          <td>
+            <span>
+              <Country country={race.circuit.country_name} alpha2={race.circuit.alpha2_code} />
+              {race.circuit.full_name}, {race.circuit.place_name}
+            </span>
+          </td>
+          <td>{race.date}</td>
+        </tr>
+      {/each}
+    </tbody>
+  </table>
+</div>
 
 <h2>Results and standings</h2>
 
@@ -92,3 +106,5 @@ const {races, entries} = $derived(data);
 
 <h3>World Constructors' Championship standings</h3>
 
+<style>
+</style>
