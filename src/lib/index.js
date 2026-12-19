@@ -8,7 +8,8 @@ const DB = new Database(DB_PATH, {
   readonly: true,
   verbose: (sql) => {
     queryCounter++;
-    console.log(`[SQL]:${queryCounter}`, sql);
+    const formatted = sql.replace(/\s+/g, ' ').trim();
+    console.log(`[SQL]:${queryCounter} [${formatted}]`);
   },
 });
 

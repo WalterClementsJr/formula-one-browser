@@ -8,8 +8,11 @@ export const prerender = true;
 
 export async function GET({ params }) {
   const driver = await repoDriver.getById(params.id);
-  const imageFile = resolve(process.cwd(), 'static', 'imgs', `${driver.id}.jpg`);
-  const imageSrc = existsSync(imageFile) ? `/imgs/${driver.id}.jpg` : '/imgs/generic.jpg';
+
+  const imageFile = resolve(process.cwd(), 'static', 'imgs', 'drivers', `${driver.id}.jpg`);
+  const imageSrc = existsSync(imageFile)
+    ? `/imgs/drivers/${driver.id}.jpg`
+    : '/imgs/drivers/generic.jpg';
   const { body } = render(PreviewDriver, { props: { driver, imageSrc } });
 
   return new Response(body, {

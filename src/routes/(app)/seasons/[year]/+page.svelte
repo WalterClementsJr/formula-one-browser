@@ -93,7 +93,12 @@
           <td>{race.round}</td>
           <td><a href="/races/{race.id}">{race.official_name}</a></td>
           <td>
-            <Circuit circuit={race.circuit} />
+            <HoverableElement
+              fetchFromUrl={`circuitspreview/${race.circuit.id}`}
+              id="circuit-{race.circuit.id}"
+            >
+              <Circuit circuit={race.circuit} />
+            </HoverableElement>
           </td>
           <td>{race.date}</td>
         </tr>

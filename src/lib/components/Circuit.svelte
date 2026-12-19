@@ -7,8 +7,8 @@
 <span>
   <span class="circuit-name">
     <Country country={circuit.country_name} alpha2={circuit.alpha2_code} />
-  </span>
-  {circuit.full_name}, {circuit.place_name}
+    <a href="/circuitspreview/{circuit.id}"> {circuit.full_name}</a>
+  </span>, {circuit.place_name}
 </span>
 
 <style>

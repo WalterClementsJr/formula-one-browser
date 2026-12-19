@@ -5,11 +5,6 @@ class RepoDriver {
     this.db = db;
   }
 
-  async getAll() {
-    const stmt = this.db.prepare('SELECT * FROM driver');
-    return stmt.all();
-  }
-
   async getById(id) {
     const stmt = this.db.prepare(`
       SELECT

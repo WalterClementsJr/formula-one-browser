@@ -1,4 +1,3 @@
-<!-- Show short description -->
 <script>
   import Country from './Country.svelte';
 
