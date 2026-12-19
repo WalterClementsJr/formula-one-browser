@@ -2,6 +2,8 @@
   import { page } from '$app/state';
   import Country from '#lib/components/Country.svelte';
   import Driver from '#lib/components/Driver.svelte';
+  import HoverableElement from '#lib/components/HoverableElement.svelte';
+  import Circuit from '#lib/components/Circuit.svelte';
 
   const year = $derived(page.params.year);
 
@@ -53,7 +55,12 @@
           </td>
           <td>
             {#each entry.drivers as driver}
-              <Driver {driver} />
+              <HoverableElement
+                fetchFromUrl={`driverspreview/${driver.id}`}
+                id="driver-{driver.id}"
+              >
+                <Driver {driver} />
+              </HoverableElement>
             {/each}
           </td>
           <td>
@@ -86,10 +93,7 @@
           <td>{race.round}</td>
           <td><a href="/races/{race.id}">{race.official_name}</a></td>
           <td>
-            <span>
-              <Country country={race.circuit.country_name} alpha2={race.circuit.alpha2_code} />
-              {race.circuit.full_name}, {race.circuit.place_name}
-            </span>
+            <Circuit circuit={race.circuit} />
           </td>
           <td>{race.date}</td>
         </tr>

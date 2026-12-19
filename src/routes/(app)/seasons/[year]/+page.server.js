@@ -10,7 +10,6 @@ const getEntrantsAndDriversFromSeason = async function (year) {
     await Promise.all(
       teams.map(async (team) => {
         team.drivers = await repoSeason.getDriverOfEntrantYear(team.entrant_id, year);
-        console.log(team.drivers);
       }),
     );
     return teams;
