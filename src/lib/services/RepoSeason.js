@@ -85,6 +85,25 @@ class RepoSeason {
     `);
     return stmt.all(year);
   }
+
+  // get all race result of driver
+  async getDriverResultInYear(driverId, year) {
+    const st = this.db.prepare(`
+      select
+      r.id,
+      rd.position_number,
+      rd.position_text,
+      rd.race_pole_position,
+      rdlap.position_number as "position_fastest_lap"
+      from race r
+      join race_data rd on r.id=rd.race_id and rd.type='RACE_RESULT'
+      join race_data rdlap on r.id=rdlap.race_id and rdlap.type='FASTEST_LAP' and rd.driver_id=rdlap.driver_id
+      where rd.driver_id=?
+      and r.year=?
+      order by r.id
+    `);
+    return st.all(driverId, year);
+  }
 }
 
 const repoSeason = new RepoSeason(DB);

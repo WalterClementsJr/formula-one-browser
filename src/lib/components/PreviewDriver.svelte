@@ -1,9 +1,7 @@
 <script>
-  import Country from './Country.svelte';
-
   const { driver, imageSrc } = $props();
 
-  let desc = $derived.by(() => {
+  let trophyList = $derived.by(() => {
     // show championships, wins, poles, or podiums
     const parts = [];
 
@@ -32,12 +30,8 @@
     <img class="tooltip-image" src={imageSrc} alt={driver.name} />
     <div class="tooltip-text">
       <p>
-        <b>{driver.name}</b>, from <Country
-          alpha2={driver.alpha2_code}
-          country={driver.country_name}
-        />
-        {driver.country} currently racing for .<br />
-        {desc}
+        <b>{driver.name}</b>, from {driver.country_name} currently racing for TODO.<br />
+        {trophyList}
       </p>
     </div>
   </div>

@@ -54,35 +54,30 @@
   };
 </script>
 
-<div class="line">
-  <div class="tooltip-wrapper">
-    <div
-      bind:this={trigger}
-      class="tooltip-trigger"
-      aria-describedby="tooltip-{id}"
-      role="tooltip"
-      onmouseenter={handleMouseEnter}
-      onmouseleave={handleMouseLeave}
-      onfocusin={handleMouseEnter}
-      onfocusout={handleMouseLeave}
-    >
-      {@render children()}
-    </div>
-    <CustomTooltip
-      anchor={trigger}
-      id="tooltip-{id}"
-      open={hover}
-      onEnter={handleTooltipEnter}
-      onLeave={handleMouseLeave}
-    >
-      <!-- eslint-disable-next-line svelte/no-at-html-tags -->
-      {@html html ?? ''}
-    </CustomTooltip>
+<div class="tooltip-wrapper">
+  <div
+    bind:this={trigger}
+    class="tooltip-trigger"
+    aria-describedby="tooltip-{id}"
+    role="tooltip"
+    onmouseenter={handleMouseEnter}
+    onmouseleave={handleMouseLeave}
+    onfocusin={handleMouseEnter}
+    onfocusout={handleMouseLeave}
+  >
+    {@render children()}
   </div>
+  <CustomTooltip
+    anchor={trigger}
+    id="tooltip-{id}"
+    open={hover}
+    onEnter={handleTooltipEnter}
+    onLeave={handleMouseLeave}
+  >
+    <!-- eslint-disable-next-line svelte/no-at-html-tags -->
+    {@html html ?? ''}
+  </CustomTooltip>
 </div>
 
 <style>
-  .line {
-    white-space: nowrap;
-  }
 </style>

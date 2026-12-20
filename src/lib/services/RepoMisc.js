@@ -17,6 +17,7 @@ class RepoMisc {
       select
       c.*,
       co.alpha2_code,
+      co.ioc_code,
       co.name as "country_name"
       from circuit c
       join country co on c.country_id = co.id

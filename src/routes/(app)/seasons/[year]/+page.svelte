@@ -1,6 +1,7 @@
 <script>
   import { page } from '$app/state';
   import Country from '#lib/components/Country.svelte';
+  import ResultCell from '#lib/components/ResultCell.svelte';
   import Driver from '#lib/components/Driver.svelte';
   import HoverableElement from '#lib/components/HoverableElement.svelte';
   import Circuit from '#lib/components/Circuit.svelte';
@@ -8,7 +9,9 @@
   const year = $derived(page.params.year);
 
   const { data } = $props();
-  const { races, entries } = $derived(data);
+  const { races, entries, drivers } = $derived(data);
+  console.log(drivers);
+
 </script>
 
 <svelte:head>
@@ -61,6 +64,7 @@
               >
                 <Driver {driver} />
               </HoverableElement>
+              <br />
             {/each}
           </td>
           <td>
@@ -80,7 +84,7 @@
   <table class="data-table numbered">
     <thead>
       <tr>
-        <th>Round</th>
+        <th>Rnd</th>
         <th>Grand Prix</th>
         <th>Circuit</th>
         <th>Date</th>
@@ -112,6 +116,64 @@
 <h3>Grand Prix</h3>
 
 <h3>World Drivers' Championship standings</h3>
+
+{#snippet tableHead(races)}
+  <thead>
+    <tr>
+      <th>Pos.</th>
+      <th>Driver</th>
+      {#each races as race}
+        <th>
+          <HoverableElement
+            fetchFromUrl={`circuitspreview/${race.circuit.id}`}
+            id="calendar-{race.circuit.id}"
+          >
+            <Country country={race.circuit.country_name} alpha2={race.circuit.alpha2_code} />
+            <br />
+            <a title={race.circuit.place_name}>{race.circuit.ioc_code}</a>
+          </HoverableElement>
+        </th>
+      {/each}
+      <th>Pnts.</th>
+    </tr>
+  </thead>
+{/snippet}
+
+<div>
+  <table class="data-table numbered">
+    {@render tableHead(races)}
+
+    <tbody>
+      {#each drivers as driver}
+        <tr>
+          <td>{driver.position_number}</td>
+          <td>
+            <HoverableElement fetchFromUrl={`driverspreview/${driver.id}`} id="driver-{driver.id}">
+              <Driver {driver} />
+            </HoverableElement>
+          </td>
+          {#each races as race}
+            {#if driver.results[race.id]}
+              <!-- this is a <td> -->
+              <ResultCell
+                isPole={driver.results[race.id].race_pole_position}
+                position={driver.results[race.id].position_number ? driver.results[race.id].position_number : driver.results[race.id].position_text }
+                isFastest={driver.results[race.id].position_fastest_lap === 1}
+              />
+                <!-- {driver.results[race.id]?.position_text} -->
+            {:else}
+              <td></td>
+              <!-- else content here -->
+            {/if}
+          {/each}
+          <td>{driver.points}</td>
+        </tr>
+      {/each}
+    </tbody>
+
+    {@render tableHead(races)}
+  </table>
+</div>
 
 <h3>World Constructors' Championship standings</h3>
 

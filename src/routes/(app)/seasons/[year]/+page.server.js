@@ -1,3 +1,4 @@
+import { repoDriver } from '#lib/services/RepoDriver.js';
 import { repoMisc } from '#lib/services/RepoMisc.js';
 import { RACE_TYPE, repoRace } from '#lib/services/RepoRace.js';
 import { repoSeason } from '#lib/services/RepoSeason.js';
@@ -31,9 +32,22 @@ const getCalendar = async function (year) {
 };
 
 export async function load({ params }) {
+  const year = params.year;
+  const entries = await getEntrantsAndDriversFromSeason(year);
+  const races = await getCalendar(year);
+  const drivers = await repoDriver.getDriversStanding(year);
+
+  await drivers.map(async (driver) => {
+    driver.results = {};
+    await repoSeason.getDriverResultInYear(driver.id, year).then((results) => {
+      results.map((result) => (driver.results[result.id] = result));
+    });
+  });
+
   return {
-    title: `${params.year} Forumla One season`,
-    entries: await getEntrantsAndDriversFromSeason(params.year),
-    races: await getCalendar(params.year),
+    title: `${params.year} Formula One season`,
+    entries,
+    races,
+    drivers,
   };
 }
