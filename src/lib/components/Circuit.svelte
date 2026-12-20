@@ -5,16 +5,12 @@
 </script>
 
 <span>
-  <span class="circuit-name">
+  <span class="line">
     <Country country={circuit.country_name} alpha2={circuit.alpha2_code} />
-    <a href="/circuitspreview/{circuit.id}"> {circuit.full_name}</a>
+    <a> {circuit.full_name}</a>
   </span>, {circuit.place_name}
+  <a class="ghost-link" href="/circuitspreview/{circuit.id}"></a>
 </span>
 
 <style>
-  :global {
-    .circuit-name {
-      white-space: nowrap;
-    }
-  }
 </style>

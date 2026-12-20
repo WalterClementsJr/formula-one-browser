@@ -2,8 +2,16 @@ a {
   text-decoration: none;
 }
 
+a.ghost-link {
+  display: none;
+}
+
 .tooltip-wrapper {
   display: inline-block;
+}
+
+.line {
+  white-space: nowrap;
 }
 
 .tooltip-card {

@@ -4,15 +4,14 @@
   let { driver } = $props();
 </script>
 
-<div class="driver-name">
-  <Country country={driver.country_name} alpha2={driver.alpha2_code} />
-  <a href="/driverspreview/{driver.id}">{driver.name}</a>
-</div>
+<span>
+  <span class="line">
+    <Country country={driver.country_name} alpha2={driver.alpha2_code} />
+    <a>{driver.name}</a>
+    <!-- for static scraper -->
+    <a class="ghost-link" href="/driverspreview/{driver.id}"></a>
+  </span>
+</span>
 
 <style>
-  :global {
-    .driver-name {
-      white-space: nowrap;
-    }
-  }
 </style>
