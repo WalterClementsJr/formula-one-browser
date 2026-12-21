@@ -10,12 +10,12 @@
 
   const { data } = $props();
   const { races, entries, drivers } = $derived(data);
-  console.log(drivers);
+  $inspect(drivers);
 
 </script>
 
 <svelte:head>
-  <title>{page.data.title}</title>
+  <title>{data.title}</title>
 </svelte:head>
 
 <h2>Entries</h2>

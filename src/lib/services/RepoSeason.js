@@ -97,7 +97,7 @@ class RepoSeason {
       rdlap.position_number as "position_fastest_lap"
       from race r
       join race_data rd on r.id=rd.race_id and rd.type='RACE_RESULT'
-      join race_data rdlap on r.id=rdlap.race_id and rdlap.type='FASTEST_LAP' and rd.driver_id=rdlap.driver_id
+      left join race_data rdlap on r.id=rdlap.race_id and rdlap.type='FASTEST_LAP' and rd.driver_id=rdlap.driver_id
       where rd.driver_id=?
       and r.year=?
       order by r.id
