@@ -10,8 +10,11 @@
 
   const { data } = $props();
   const { races, entries, drivers } = $derived(data);
-  $inspect(drivers);
+  $inspect(entries);
 
+  const standingEntries = $derived(
+    entries.toSorted((a, b) => a.position_number - b.position_number),
+  );
 </script>
 
 <svelte:head>
@@ -21,15 +24,16 @@
 <h2>Entries</h2>
 
 <div class="table-scroll">
-  <table class="data-table numbered">
+  <table id="table-entrant" class="data-table numbered">
     <caption>Contracted teams and drivers in the {year} World Championship</caption>
 
     <thead>
       <tr>
-        <th rowspan="2" scope="col"></th>
-        <th rowspan="2" scope="col">Entrant</th>
-        <th rowspan="2" scope="col">Constructor</th>
-        <th rowspan="2" scope="col">Chassis</th>
+        <th rowspan="2"></th>
+        <th rowspan="2">Entrant</th>
+        <th rowspan="2">Constructor</th>
+        <th rowspan="2">Engine<br />manufacturer</th>
+        <th rowspan="2">Chassis</th>
         <th scope="col" colspan="3">Drivers</th>
       </tr>
       <tr>
@@ -49,28 +53,46 @@
               {entry.entrant_name}
             </div>
           </td>
-          <td>{entry.constructor_full_name}</td>
-          <td>{entry.chassis_full_name}</td>
+          <td>{entry.constructor_name}</td>
           <td>
-            {#each entry.drivers as driver}
-              <span>{driver.driver_number}</span><br />
-            {/each}
+            <div class="split">
+              {#each entry.manufacturers as m}
+                <span>{m.name}</span>
+              {/each}
+            </div>
           </td>
           <td>
-            {#each entry.drivers as driver}
-              <HoverableElement
-                fetchFromUrl={`driverspreview/${driver.id}`}
-                id="driver-{driver.id}"
-              >
-                <Driver {driver} />
-              </HoverableElement>
-              <br />
-            {/each}
+            <div class="split">
+              {#each entry.chassis as c}
+                <span>{c.name}</span>
+              {/each}
+            </div>
           </td>
           <td>
-            {#each entry.drivers as driver}
-              <span>{driver.rounds_text}</span><br />
-            {/each}
+            <div class="split">
+              {#each entry.drivers as driver}
+                <span>{driver.driver_number}</span>
+              {/each}
+            </div>
+          </td>
+          <td>
+            <div class="split">
+              {#each entry.drivers as driver}
+                <HoverableElement
+                  fetchFromUrl={`driverspreview/${driver.id}`}
+                  id="driver-{driver.id}"
+                >
+                  <Driver {driver} />
+                </HoverableElement>
+              {/each}
+            </div>
+          </td>
+          <td>
+            <div class="split">
+              {#each entry.drivers as driver}
+                <span>{driver.rounds_text}</span>
+              {/each}
+            </div>
           </td>
         </tr>
       {/each}
@@ -81,7 +103,7 @@
 <h2>Calendar</h2>
 
 <div>
-  <table class="data-table numbered">
+  <table id="table-calendar" class="data-table numbered">
     <thead>
       <tr>
         <th>Rnd</th>
@@ -117,11 +139,11 @@
 
 <h3>World Drivers' Championship standings</h3>
 
-{#snippet tableHead(races)}
+{#snippet tableHead(type, races)}
   <thead>
     <tr>
       <th>Pos.</th>
-      <th>Driver</th>
+      <th>{type === 1 ? 'Driver' : 'Constructor'}</th>
       {#each races as race}
         <th>
           <HoverableElement
@@ -140,8 +162,8 @@
 {/snippet}
 
 <div>
-  <table class="data-table numbered">
-    {@render tableHead(races)}
+  <table id="table-driver-standing" class="data-table numbered">
+    {@render tableHead(1, races)}
 
     <tbody>
       {#each drivers as driver}
@@ -157,10 +179,11 @@
               <!-- this is a <td> -->
               <ResultCell
                 isPole={driver.results[race.id].race_pole_position}
-                position={driver.results[race.id].position_number ? driver.results[race.id].position_number : driver.results[race.id].position_text }
+                position={driver.results[race.id].position_number
+                  ? driver.results[race.id].position_number
+                  : driver.results[race.id].position_text}
                 isFastest={driver.results[race.id].position_fastest_lap === 1}
               />
-                <!-- {driver.results[race.id]?.position_text} -->
             {:else}
               <td></td>
               <!-- else content here -->
@@ -171,11 +194,43 @@
       {/each}
     </tbody>
 
-    {@render tableHead(races)}
+    {@render tableHead(1, races)}
   </table>
 </div>
 
 <h3>World Constructors' Championship standings</h3>
 
+<div>
+  <table id="table-constructor-standing" class="data-table numbered">
+    {@render tableHead(2, races)}
+
+    <tbody>
+      {#each standingEntries as entry}
+        <tr>
+          <td>{entry.position_number}</td>
+          <td>
+            <span class="line">
+              <Country country={entry.country_name} alpha2={entry.alpha2_code} />
+              {entry.constructor_name}
+            </span>
+          </td>
+          {#each races as race}
+            <!-- TODO -->
+            <td></td>
+          {/each}
+          <td>{entry.points}</td>
+        </tr>
+      {/each}
+    </tbody>
+
+    {@render tableHead(2, races)}
+  </table>
+</div>
+
 <style>
+  .split {
+    display: flex;
+    flex-direction: column;
+    width: 100%;
+  }
 </style>

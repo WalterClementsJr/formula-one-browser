@@ -6,11 +6,22 @@ import { Utils } from '#lib/services/Utils.js';
 
 export const prerender = true;
 
-const getEntrantsAndDriversFromSeason = async function (year) {
+const getEntrantsFromSeason = async function (year) {
   return await repoSeason.getEntrantDataInSeason(year).then(async (teams) => {
     await Promise.all(
       teams.map(async (team) => {
         team.drivers = await repoSeason.getDriverOfEntrantYear(team.entrant_id, year);
+
+        team.chassis = await Promise.all(
+          (team.chassis_ids ?? '').split(',').map(async (id) => {
+            return await repoMisc.getChassis(id);
+          }),
+        );
+        team.manufacturers = await Promise.all(
+          (team.manufacturer_ids ?? '').split(',').map(async (id) => {
+            return await repoMisc.getManufacturer(id);
+          }),
+        );
       }),
     );
     return teams;
@@ -33,12 +44,13 @@ const getCalendar = async function (year) {
 
 export async function load({ params }) {
   const year = params.year;
-  const entries = await getEntrantsAndDriversFromSeason(year);
+  const entries = await getEntrantsFromSeason(year);
   const races = await getCalendar(year);
   const drivers = await repoDriver.getDriversStanding(year);
 
   await drivers.map(async (driver) => {
     driver.results = {};
+
     await repoSeason.getDriverResultInYear(driver.id, year).then((results) => {
       results.map((result) => (driver.results[result.id] = result));
     });
