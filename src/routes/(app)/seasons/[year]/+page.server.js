@@ -45,21 +45,42 @@ const getCalendar = async function (year) {
 export async function load({ params }) {
   const year = params.year;
   const entries = await getEntrantsFromSeason(year);
+  const entriesMap = {};
+  entries.map((e) => {
+    entriesMap[e.id] = e;
+  });
   const races = await getCalendar(year);
   const drivers = await repoDriver.getDriversStanding(year);
 
+  const constructorResults = {};
+  // load driver and constructor race result
   await drivers.map(async (driver) => {
     driver.results = {};
-
     await repoSeason.getDriverResultInYear(driver.id, year).then((results) => {
-      results.map((result) => (driver.results[result.id] = result));
+      results.map((result) => {
+        driver.results[result.id] = result;
+        driver.results[result.id] = result;
+
+        const conId = result.constructor_id;
+        console.log(conId);
+
+        if (constructorResults[result.id] == undefined) {
+          constructorResults[result.id] = {};
+        }
+        if (constructorResults[result.id][conId] == undefined) {
+          constructorResults[result.id][conId] = [];
+        }
+        constructorResults[result.id][conId].push(result);
+      });
     });
   });
+  console.log(constructorResults);
 
   return {
     title: `${params.year} Formula One season`,
     entries,
     races,
     drivers,
+    constructorResults,
   };
 }

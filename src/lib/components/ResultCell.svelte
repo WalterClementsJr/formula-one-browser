@@ -3,7 +3,6 @@
 
   let style = '';
   let display = position;
-  let superscript = sprintPosition;
 
   let title;
   const code = {
@@ -17,6 +16,12 @@
     DNPQ: 'Did Not Pre‑Qualify',
     DNP: 'Did Not Practice',
   };
+
+  const badges = [
+    { show: isPole, label: 'P', title: 'Pole' },
+    { show: isFastest, label: 'F', title: 'Fastest lap' },
+    { show: sprintPosition, label: sprintPosition, title: '' },
+  ];
 
   if (Number(position)) {
     if (position === 1) {
@@ -54,22 +59,24 @@
 <td class={style}>
   <span class="line" {title}>
     {display}
-    {#if isPole}
-      <sup title="Pole">P</sup>
-    {/if}
-    {#if isFastest}
-      <sup title="Fastest lap">F</sup>
-    {/if}
-    {#if superscript}
-      <sup title="">{superscript}</sup>
-    {/if}
+    {#each badges as { show, label, title }}
+      {#if show}
+        <sup {title}>{label}</sup>
+      {/if}
+    {/each}
   </span>
 </td>
 
 <style>
+  td {
+    text-align: center;
+  }
   span sup {
     font-weight: bold;
     text-decoration: underline;
+  }
+  span {
+    font-size: 0.9em;
   }
 
   .position-gold {

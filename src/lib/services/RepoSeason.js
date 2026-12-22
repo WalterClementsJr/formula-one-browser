@@ -132,6 +132,7 @@ class RepoSeason {
       rd.position_number,
       rd.position_text,
       rd.race_pole_position,
+      rd.constructor_id,
       rdlap.position_number as "position_fastest_lap"
       from race r
       join race_data rd on r.id=rd.race_id and rd.type='RACE_RESULT'

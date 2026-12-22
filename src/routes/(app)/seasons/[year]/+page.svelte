@@ -9,8 +9,9 @@
   const year = $derived(page.params.year);
 
   const { data } = $props();
-  const { races, entries, drivers } = $derived(data);
-  $inspect(entries);
+  const { constructorResults, races, entries, drivers } = $derived(data);
+  // $inspect(constructorResults, entries, races);
+  console.log(constructorResults);
 
   const standingEntries = $derived(
     entries.toSorted((a, b) => a.position_number - b.position_number),
@@ -207,18 +208,29 @@
     <tbody>
       {#each standingEntries as entry}
         <tr>
-          <td>{entry.position_number}</td>
-          <td>
+          <td rowspan="2">{entry.position_number}</td>
+          <td rowspan="2">
             <span class="line">
               <Country country={entry.country_name} alpha2={entry.alpha2_code} />
               {entry.constructor_name}
             </span>
           </td>
           {#each races as race}
-            <!-- TODO -->
-            <td></td>
+            {#if constructorResults[race.id]?.[entry.constructor_id] != undefined}
+              {@const results = constructorResults[race.id][entry.constructor_id]}
+
+              {#each results as result}
+                <ResultCell
+                  isPole={result.race_pole_position}
+                  position={result.position_number ? result.position_number : result.position_text}
+                  isFastest={result.position_fastest_lap === 1}
+                />
+              {/each}
+            {:else}
+              <td></td>
+            {/if}
           {/each}
-          <td>{entry.points}</td>
+          <!-- <td  rowspan="2">{entry.points}</td> -->
         </tr>
       {/each}
     </tbody>
