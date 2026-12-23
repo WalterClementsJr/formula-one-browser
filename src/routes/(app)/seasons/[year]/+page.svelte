@@ -10,8 +10,7 @@
 
   const { data } = $props();
   const { constructorResults, races, entries, drivers } = $derived(data);
-  // $inspect(constructorResults, entries, races);
-  console.log(constructorResults);
+  $inspect(constructorResults);
 
   const standingEntries = $derived(
     entries.toSorted((a, b) => a.position_number - b.position_number),
@@ -176,19 +175,14 @@
             </HoverableElement>
           </td>
           {#each races as race}
-            {#if driver.results[race.id]}
-              <!-- this is a <td> -->
-              <ResultCell
-                isPole={driver.results[race.id].race_pole_position}
-                position={driver.results[race.id].position_number
-                  ? driver.results[race.id].position_number
-                  : driver.results[race.id].position_text}
-                isFastest={driver.results[race.id].position_fastest_lap === 1}
-              />
-            {:else}
-              <td></td>
-              <!-- else content here -->
-            {/if}
+            <ResultCell
+              isEmpty={driver.results?.[race.id] == undefined}
+              isPole={driver.results?.[race.id]?.race_pole_position == 1 ? true : false}
+              position={driver.results?.[race.id]?.position_number
+                ? driver.results?.[race.id]?.position_number
+                : driver.results?.[race.id]?.position_text}
+              isFastest={driver.result?.s[race.id]?.position_fastest_lap === 1}
+            />
           {/each}
           <td>{driver.points}</td>
         </tr>
@@ -207,31 +201,49 @@
 
     <tbody>
       {#each standingEntries as entry}
-        <tr>
-          <td rowspan="2">{entry.position_number}</td>
-          <td rowspan="2">
-            <span class="line">
-              <Country country={entry.country_name} alpha2={entry.alpha2_code} />
-              {entry.constructor_name}
-            </span>
-          </td>
-          {#each races as race}
-            {#if constructorResults[race.id]?.[entry.constructor_id] != undefined}
-              {@const results = constructorResults[race.id][entry.constructor_id]}
+        {@const nOfRacers = Math.max(
+          ...Object.values(constructorResults[entry.constructor_id]).map((i) => i.length),
+        )}
 
-              {#each results as result}
+        {#each { length: nOfRacers }, i}
+          {#if i == 0}
+            <tr rowspan={nOfRacers}>
+              <td rowspan={nOfRacers}>{entry.position_number}</td>
+              <td rowspan={nOfRacers}>
+                <span class="line">
+                  <Country country={entry.country_name} alpha2={entry.alpha2_code} />
+                  {entry.constructor_name}
+                </span>
+              </td>
+              {#each races as race}
+                {@const result = constructorResults[entry.constructor_id]?.[race.id]?.[i]}
                 <ResultCell
-                  isPole={result.race_pole_position}
-                  position={result.position_number ? result.position_number : result.position_text}
-                  isFastest={result.position_fastest_lap === 1}
+                  isEmpty={result == undefined}
+                  isPole={result?.race_pole_position == 1 ? true : false}
+                  position={result?.position_number
+                    ? result?.position_number
+                    : result?.position_text}
+                  isFastest={result?.position_fastest_lap === 1}
                 />
               {/each}
-            {:else}
-              <td></td>
-            {/if}
-          {/each}
-          <!-- <td  rowspan="2">{entry.points}</td> -->
-        </tr>
+              <td rowspan={nOfRacers}>{entry.points}</td>
+            </tr>
+          {:else}
+            <tr>
+              {#each races as race}
+                {@const result = constructorResults[entry.constructor_id]?.[race.id]?.[i]}
+                <ResultCell
+                  isEmpty={result == undefined}
+                  isPole={result?.race_pole_position == 1 ? true : false}
+                  position={result?.position_number
+                    ? result?.position_number
+                    : result?.position_text}
+                  isFastest={result?.position_fastest_lap === 1}
+                />
+              {/each}
+            </tr>
+          {/if}
+        {/each}
       {/each}
     </tbody>
 

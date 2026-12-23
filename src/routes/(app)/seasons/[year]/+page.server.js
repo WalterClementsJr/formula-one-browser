@@ -62,19 +62,13 @@ export async function load({ params }) {
         driver.results[result.id] = result;
 
         const conId = result.constructor_id;
-        console.log(conId);
 
-        if (constructorResults[result.id] == undefined) {
-          constructorResults[result.id] = {};
-        }
-        if (constructorResults[result.id][conId] == undefined) {
-          constructorResults[result.id][conId] = [];
-        }
-        constructorResults[result.id][conId].push(result);
+        constructorResults[conId] ??= {};
+        constructorResults[conId][result.id] ??= [];
+        constructorResults[conId][result.id].push(result);
       });
     });
   });
-  console.log(constructorResults);
 
   return {
     title: `${params.year} Formula One season`,

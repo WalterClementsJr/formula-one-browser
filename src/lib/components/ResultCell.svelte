@@ -1,5 +1,5 @@
 <script>
-  let { position, isPole, isFastest, sprintPosition } = $props();
+  let { isEmpty, position, isPole, isFastest, sprintPosition } = $props();
 
   let style = '';
   let display = position;
@@ -56,16 +56,21 @@
   }
 </script>
 
-<td class={style}>
-  <span class="line" {title}>
-    {display}
-    {#each badges as { show, label, title }}
-      {#if show}
-        <sup {title}>{label}</sup>
-      {/if}
-    {/each}
-  </span>
-</td>
+{#if isEmpty}
+  <td title="Did not enter"></td>
+{:else}
+  <td class={style}>
+    <!-- else content here -->
+    <span class="line" {title}>
+      {display}
+      {#each badges as { show, label, title }}
+        {#if show}
+          <sup {title}>{label}</sup>
+        {/if}
+      {/each}
+    </span>
+  </td>
+{/if}
 
 <style>
   td {
