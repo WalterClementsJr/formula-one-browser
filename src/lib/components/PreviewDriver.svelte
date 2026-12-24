@@ -30,7 +30,7 @@
     <img class="tooltip-image" src={imageSrc} alt={driver.name} />
     <div class="tooltip-text">
       <p>
-        <b>{driver.name}</b>, from {driver.country_name} currently racing for TODO.<br />
+        <b>{driver.name}</b>, from {driver.country_name}.<br />
         {trophyList}
       </p>
     </div>

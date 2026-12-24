@@ -23,8 +23,8 @@
 
 <h2>Entries</h2>
 
-<div class="table-scroll">
-  <table id="table-entrant" class="data-table numbered">
+<div class="table-container">
+  <table id="table-entrant" class="data-table">
     <caption>Contracted teams and drivers in the {year} World Championship</caption>
 
     <thead>
@@ -46,7 +46,7 @@
     <tbody>
       {#each entries as entry, index}
         <tr>
-          <td>{index + 1}</td>
+          <td class="numbered">{index + 1}</td>
           <td>
             <div>
               <Country country={entry.country_name} alpha2={entry.alpha2_code} />
@@ -102,8 +102,8 @@
 
 <h2>Calendar</h2>
 
-<div>
-  <table id="table-calendar" class="data-table numbered">
+<div class="table-container">
+  <table id="table-calendar" class="data-table">
     <thead>
       <tr>
         <th>Rnd</th>
@@ -116,7 +116,7 @@
     <tbody>
       {#each races as race}
         <tr>
-          <td>{race.round}</td>
+          <td class="numbered">{race.round}</td>
           <td><a href="/races/{race.id}">{race.official_name}</a></td>
           <td>
             <HoverableElement
@@ -161,14 +161,14 @@
   </thead>
 {/snippet}
 
-<div>
-  <table id="table-driver-standing" class="data-table numbered">
+<div class="table-container">
+  <table id="table-driver-standing" class="data-table">
     {@render tableHead(1, races)}
 
     <tbody>
       {#each drivers as driver}
         <tr>
-          <td>{driver.position_number}</td>
+          <td class="numbered">{driver.position_number}</td>
           <td>
             <HoverableElement fetchFromUrl={`driverspreview/${driver.id}`} id="driver-{driver.id}">
               <Driver {driver} />
@@ -184,7 +184,7 @@
               isFastest={driver.result?.s[race.id]?.position_fastest_lap === 1}
             />
           {/each}
-          <td>{driver.points}</td>
+          <td class="numbered">{driver.points}</td>
         </tr>
       {/each}
     </tbody>
@@ -195,8 +195,8 @@
 
 <h3>World Constructors' Championship standings</h3>
 
-<div>
-  <table id="table-constructor-standing" class="data-table numbered">
+<div class="table-container">
+  <table id="table-constructor-standing" class="data-table">
     {@render tableHead(2, races)}
 
     <tbody>
@@ -208,7 +208,7 @@
         {#each { length: nOfRacers }, i}
           {#if i == 0}
             <tr rowspan={nOfRacers}>
-              <td rowspan={nOfRacers}>{entry.position_number}</td>
+              <td class="numbered" rowspan={nOfRacers}>{entry.position_number}</td>
               <td rowspan={nOfRacers}>
                 <span class="line">
                   <Country country={entry.country_name} alpha2={entry.alpha2_code} />
@@ -226,7 +226,7 @@
                   isFastest={result?.position_fastest_lap === 1}
                 />
               {/each}
-              <td rowspan={nOfRacers}>{entry.points}</td>
+              <td class="numbered" rowspan={nOfRacers}>{entry.points}</td>
             </tr>
           {:else}
             <tr>

@@ -1,3 +1,8 @@
+.main {
+  width: 90%;
+  margin: 0 auto;
+}
+
 a {
   text-decoration: none;
 }
@@ -17,11 +22,11 @@ a.ghost-link {
 .tooltip-card {
   width: 100%;
   max-width: 100%;
-  max-height: 400px;
+  max-height: 500px;
   box-sizing: border-box;
   display: flex;
   gap: 12px;
-  padding: 12px;
+  padding: 0;
 }
 
 .tooltip-image {
@@ -39,11 +44,15 @@ a.ghost-link {
   min-width: 0;
 }
 
-.data-table {
+.table-container {
   width: 100%;
-  min-width: 680px;
-  color: #000;
-  vertical-align: middle;
+  display: flex;
+  justify-content: start;
+  align-items: center;
+}
+
+.data-table {
+  min-width: 700px;
   border-collapse: collapse;
 }
 
@@ -67,18 +76,15 @@ a.ghost-link {
   padding: 0.2rem 0.3rem;
 }
 
-.data-table.numbered td:first-child {
+.numbered {
   text-align: center;
+  color: black;
+  font-variant-numeric: tabular-nums;
+  font-weight: 600;
 }
 
 .data-table tbody tr:hover {
   background: mistyrose;
-}
-
-.data-table td:first-child {
-  color: black;
-  font-variant-numeric: tabular-nums;
-  font-weight: 600;
 }
 
 @media (max-width: 720px) {

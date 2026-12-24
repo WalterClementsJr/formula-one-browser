@@ -57,7 +57,7 @@
 </script>
 
 {#if isEmpty}
-  <td title="Did not enter"></td>
+  <td class="position-dns" title="Did not enter"></td>
 {:else}
   <td class={style}>
     <!-- else content here -->
@@ -75,6 +75,8 @@
 <style>
   td {
     text-align: center;
+    padding: 0.1rem 0.3rem;
+
   }
   span sup {
     font-weight: bold;
