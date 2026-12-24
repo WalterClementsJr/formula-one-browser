@@ -30,13 +30,13 @@ a.ghost-link {
 }
 
 .tooltip-image {
-  width: min(300px, 100%);
+  width: auto;
   max-width: 100%;
   max-height: 300px;
   height: auto;
-  aspect-ratio: 1;
+  display: block;
   flex-shrink: 0;
-  object-fit: cover;
+  object-fit: contain;
 }
 
 .tooltip-text {
