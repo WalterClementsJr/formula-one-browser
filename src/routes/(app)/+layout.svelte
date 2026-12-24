@@ -38,3 +38,52 @@
 </nav>
 
 {@render children()}
+
+<style>
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1.25rem;
+    margin: 1rem;
+    border: 1px solid #d0d5dd;
+    border-radius: 0.5rem;
+    background: #fff;
+  }
+
+  nav > div {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  nav a {
+    color: #1d2939;
+    text-decoration: none;
+    padding-bottom: 2px;
+    border-bottom: 2px solid transparent;
+    transition:
+      color 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  nav a:hover {
+    color: #e10600;
+    border-bottom-color: #e10600;
+    outline: none;
+    font-weight: inherit;
+  }
+
+  nav select {
+    color: #1d2939;
+    border: 1px solid #d0d5dd;
+    border-radius: 0.4rem;
+  }
+
+  nav select:hover,
+  nav select:focus {
+    border-color: #98a2b3;
+    outline: none;
+    font-weight: inherit;
+  }
+</style>
