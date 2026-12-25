@@ -27,10 +27,11 @@
         );
         const width = Math.round(img.naturalWidth * scale);
         const height = Math.round(img.naturalHeight * scale);
-        const isPortrait = height > width;
+        // we want to increase the threshold of a portrait so it would not look funny when stretch vertically
+        const isPortrait = height / width > 0.8;
 
         orientation = isPortrait ? 'portrait' : 'landscape';
-        tooltipSize = isPortrait ? { width: width * 2, height } : { width, height: height * 2 };
+        tooltipSize = isPortrait ? { width: width * 2.2, height } : { width, height: height * 1.8 };
       };
 
       if (img.complete) onLoad();

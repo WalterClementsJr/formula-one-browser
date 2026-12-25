@@ -10,7 +10,6 @@
 
   const { data } = $props();
   const { constructorResults, races, entries, drivers } = $derived(data);
-  $inspect(constructorResults);
 
   const standingEntries = $derived(
     entries.toSorted((a, b) => a.position_number - b.position_number),
