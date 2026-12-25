@@ -38,9 +38,9 @@
     "prettier-plugin-svelte": "^4.1.1",
     "svelte": "^5.57.3",
     "svelte-check": "^4.7.8",
-    "vite": "^8.3.8"
+    "vite": "^8.3.8",
+    "better-sqlite3": "^13.2.0",
+    "marked": "^18.4.4"
   },
-  "dependencies": {
-    "better-sqlite3": "^13.2.0"
-  }
+  "dependencies": {}
 }

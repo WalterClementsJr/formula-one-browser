@@ -33,6 +33,38 @@ class RepoDriver {
     `);
     return stmt.get(id);
   }
+
+  async getAllIds() {
+    const stmt = this.db.prepare(`
+      SELECT id FROM driver
+      ORDER BY id
+    `);
+    return stmt.all().map((row) => row.id);
+  }
+
+  async getFirstAndLatestGrandPrix(driverId) {
+    const stmt = this.db.prepare(`
+      select
+      r.id as race_id,
+      r.year,
+      r.round,
+      r.official_name,
+      r.date,
+      rd.position_text,
+      rd.position_number
+      from race_data rd
+      join race r on r.id = rd.race_id
+      join (
+        select min(race_id) as mn, max(race_id) as mx
+        from race_data
+        where driver_id = @driverId and type = 'QUALIFYING_RESULT'
+      ) m
+        on rd.race_id in (m.mn, m.mx)
+      where rd.driver_id = @driverId and rd.type = 'QUALIFYING_RESULT'
+      order by rd.race_id
+    `);
+    return stmt.all({ driverId });
+  }
 }
 
 const repoDriver = new RepoDriver(DB);

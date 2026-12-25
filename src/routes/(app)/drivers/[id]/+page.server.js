@@ -1,0 +1,31 @@
+import { error } from '@sveltejs/kit';
+import { repoDriver } from '#lib/services/RepoDriver.js';
+import { Utils } from '#lib/services/Utils.js';
+import { getDriverContent } from '#lib/services/DriverContent.js';
+
+export const prerender = true;
+
+export async function entries() {
+  const ids = await repoDriver.getAllIds();
+  return ids.map((id) => ({ id }));
+}
+
+export async function load({ params }) {
+  const driver = await repoDriver.getById(params.id);
+
+  if (!driver) {
+    error(404, 'Driver not found');
+  }
+
+  driver.age = Utils.getAge(driver.date_of_birth, driver.date_of_death);
+  const grandPrix = await repoDriver.getFirstAndLatestGrandPrix(params.id);
+  const content = getDriverContent(params.id);
+
+  return {
+    title: driver.name,
+    driver,
+    firstGrandPrix: grandPrix[0] ?? null,
+    latestGrandPrix: grandPrix[grandPrix.length - 1] ?? null,
+    content,
+  };
+}

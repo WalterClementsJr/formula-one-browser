@@ -15,6 +15,17 @@ export class Utils {
     }).format(new Date(date));
   }
 
+  static getAge(dateOfBirth, dateOfDeath = null) {
+    const birth = new Date(dateOfBirth);
+    const end = dateOfDeath ? new Date(dateOfDeath) : new Date();
+    let age = end.getUTCFullYear() - birth.getUTCFullYear();
+    const monthDiff = end.getUTCMonth() - birth.getUTCMonth();
+    if (monthDiff < 0 || (monthDiff === 0 && end.getUTCDate() < birth.getUTCDate())) {
+      age--;
+    }
+    return age;
+  }
+
   static codeToEmoji(alpha2) {
     if (alpha2 === undefined || alpha2 === null) {
       return '';

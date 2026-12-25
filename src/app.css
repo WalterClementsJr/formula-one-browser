@@ -146,3 +146,124 @@ a.ghost-link {
     padding: 0.2rem 0.75rem;
   }
 }
+
+.driver-header {
+  margin-bottom: 2rem;
+}
+
+.driver-header h1 {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1rem;
+}
+
+.driver-facts,
+.driver-achievements {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 0.75rem 1.5rem;
+  margin: 0 0 1.5rem;
+}
+
+.driver-facts div,
+.driver-achievements div {
+  border: 1px solid #d0d5dd;
+  border-radius: 0.5rem;
+  padding: 0.75rem 1rem;
+  background: #fff;
+}
+
+.driver-facts dt,
+.driver-achievements dt {
+  font-size: 0.75rem;
+  color: #667085;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  margin-bottom: 0.25rem;
+}
+
+.driver-facts dd,
+.driver-achievements dd {
+  margin: 0;
+}
+
+.driver-achievements dd {
+  font-size: 1.5rem;
+  font-weight: 600;
+}
+
+.driver-prose {
+  max-width: 70ch;
+  line-height: 1.7;
+}
+
+.driver-prose h2,
+.driver-prose h3 {
+  margin: 2rem 0 0.75rem;
+}
+
+.driver-prose p,
+.driver-prose ul,
+.driver-prose ol,
+.driver-prose blockquote,
+.driver-prose pre,
+.driver-prose table {
+  margin: 0 0 1rem;
+}
+
+.driver-prose ul,
+.driver-prose ol {
+  padding-left: 1.5rem;
+}
+
+.driver-prose blockquote {
+  border-left: 3px solid #e10600;
+  padding-left: 1rem;
+  color: #475467;
+}
+
+.driver-prose a {
+  color: #e10600;
+}
+
+.driver-prose img {
+  max-width: 100%;
+  height: auto;
+}
+
+.driver-prose code {
+  background: #f2f4f7;
+  border-radius: 0.25rem;
+  padding: 0.1em 0.3em;
+  font-size: 0.9em;
+}
+
+.driver-prose pre {
+  background: #f2f4f7;
+  border-radius: 0.5rem;
+  padding: 1rem;
+  overflow-x: auto;
+}
+
+.driver-prose pre code {
+  background: none;
+  padding: 0;
+}
+
+.driver-prose table {
+  border-collapse: collapse;
+}
+
+.driver-prose th,
+.driver-prose td {
+  border: 1px solid #d0d5dd;
+  padding: 0.35rem 0.6rem;
+  text-align: left;
+}
+
+.driver-prose hr {
+  border: 0;
+  border-top: 1px solid #d0d5dd;
+  margin: 2rem 0;
+}
