@@ -9,8 +9,7 @@
   <span class="line">
     <Country country={driver.country_name} alpha2={driver.alpha2_code} />
     <a href={resolve('/drivers/[id]', { id: driver.id })}>{driver.name}</a>
-    <!-- for static scraper -->
-    <a class="ghost-link" href="/driverspreview/{driver.id}"></a>
+    <a class="ghost-link" href={resolve('/driverspreview/[id]', { id: driver.id })}></a>
   </span>
 </span>
 

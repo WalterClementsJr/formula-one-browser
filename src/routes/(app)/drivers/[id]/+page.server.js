@@ -5,11 +5,6 @@ import { getDriverContent } from '#lib/services/DriverContent.js';
 
 export const prerender = true;
 
-export async function entries() {
-  const ids = await repoDriver.getAllIds();
-  return ids.map((id) => ({ id }));
-}
-
 export async function load({ params }) {
   const driver = await repoDriver.getById(params.id);
 
