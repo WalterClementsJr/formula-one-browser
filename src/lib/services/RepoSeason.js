@@ -54,8 +54,9 @@ class RepoSeason {
     const stmt = this.db.prepare(`
       select *
       from season se
+      order by year desc
     `);
-    return stmt.all();
+    return stmt.all().map((y) => y.year);
   }
 
   async getEntrantDataInSeason(year) {

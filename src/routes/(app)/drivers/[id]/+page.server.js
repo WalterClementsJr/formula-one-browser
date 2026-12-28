@@ -1,4 +1,6 @@
 import { error } from '@sveltejs/kit';
+import { existsSync } from 'node:fs';
+import { resolve } from 'node:path';
 import { repoDriver } from '#lib/services/RepoDriver.js';
 import { Utils } from '#lib/services/Utils.js';
 import { getDriverContent } from '#lib/services/DriverContent.js';
@@ -16,11 +18,17 @@ export async function load({ params }) {
   const grandPrix = await repoDriver.getFirstAndLatestGrandPrix(params.id);
   const content = getDriverContent(params.id);
 
+  const imageFile = resolve(process.cwd(), 'static', 'imgs', 'drivers', `${driver.id}.jpg`);
+  const imageSrc = existsSync(imageFile)
+    ? `/imgs/drivers/${driver.id}.jpg`
+    : '/imgs/drivers/generic.jpg';
+
   return {
     title: driver.name,
     driver,
     firstGrandPrix: grandPrix[0] ?? null,
     latestGrandPrix: grandPrix[grandPrix.length - 1] ?? null,
     content,
+    imageSrc,
   };
 }

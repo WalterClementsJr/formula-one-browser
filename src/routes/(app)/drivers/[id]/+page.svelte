@@ -4,7 +4,7 @@
 
   let { data } = $props();
 
-  const { driver, firstGrandPrix, latestGrandPrix, content } = $derived(data);
+  const { driver, firstGrandPrix, latestGrandPrix, content, imageSrc } = $derived(data);
 </script>
 
 <svelte:head>
@@ -12,38 +12,46 @@
 </svelte:head>
 
 <section class="driver-header">
-  <h1>
-    <Country country={driver.country_name} alpha2={driver.alpha2_code} />
-    {driver.name}
-  </h1>
+  <div class="driver-summary">
+    {#if imageSrc}
+      <img class="driver-image" src={imageSrc} alt={driver.name} />
+    {/if}
 
-  <dl class="driver-facts">
-    <div>
-      <dt>Nationality</dt>
-      <dd>{driver.country_name}</dd>
+    <div class="driver-details">
+      <h1>
+        <Country country={driver.country_name} alpha2={driver.alpha2_code} />
+        {driver.name}
+      </h1>
+
+      <dl class="driver-facts">
+        <div>
+          <dt>Nationality</dt>
+          <dd>{driver.country_name}</dd>
+        </div>
+        <div>
+          <dt>Born</dt>
+          <dd>
+            {Utils.dateFormat(driver.date_of_birth)}{driver.date_of_death
+              ? ' - ' + Utils.dateFormat(driver.date_of_death)
+              : ' '}
+            (age {driver.age})
+          </dd>
+        </div>
+        {#if firstGrandPrix}
+          <div>
+            <dt>First Grand Prix</dt>
+            <dd>{firstGrandPrix.short_name} {firstGrandPrix.year}</dd>
+          </div>
+        {/if}
+        {#if latestGrandPrix}
+          <div>
+            <dt>Latest Grand Prix</dt>
+            <dd>{latestGrandPrix.short_name} {latestGrandPrix.year}</dd>
+          </div>
+        {/if}
+      </dl>
     </div>
-    <div>
-      <dt>Born</dt>
-      <dd>
-        {Utils.dateFormat(driver.date_of_birth)}{driver.date_of_death
-          ? ' - ' + Utils.dateFormat(driver.date_of_death)
-          : ' '}
-        (age {driver.age})
-      </dd>
-    </div>
-    {#if firstGrandPrix}
-      <div>
-        <dt>First Grand Prix</dt>
-        <dd>{firstGrandPrix.official_name}</dd>
-      </div>
-    {/if}
-    {#if latestGrandPrix}
-      <div>
-        <dt>Latest Grand Prix</dt>
-        <dd>{latestGrandPrix.official_name}</dd>
-      </div>
-    {/if}
-  </dl>
+  </div>
 
   <h2>Achievements</h2>
   <dl class="driver-achievements">

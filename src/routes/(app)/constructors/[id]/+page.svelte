@@ -1,6 +1,7 @@
 <script>
   import { resolve } from '$app/paths';
   import Country from '#lib/components/Country.svelte';
+  import { ENV } from '$app/env/public';
 
   let { data } = $props();
 
@@ -52,8 +53,12 @@
             <dt>World Constructor's Cup</dt>
             <dd>
               {#each championshipYears as year, index (year)}
-                {#if index > 0},
-                {/if} <a href={seasonHref(year)}>{year}</a>
+                {#if ENV == 'dev'}
+                  {year},
+                {:else}
+                  {#if index > 0},
+                  {/if} <a href={seasonHref(year)}>{year}</a>
+                {/if}
               {/each}
             </dd>
           </div>

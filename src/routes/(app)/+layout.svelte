@@ -7,6 +7,8 @@
   let { children, data } = $props();
 
   const seasons = $derived(data.seasons);
+  $inspect(seasons);
+
   let selectedYear = $derived(page.data.year ? String(page.data.year) : '');
 
   const goToSeason = (event) => {
@@ -25,13 +27,13 @@
   <div>
     <select bind:value={selectedYear} onchange={goToSeason} aria-label="Season">
       <option value="" disabled>Select season</option>
-      {#each seasons as season (season.year)}
-        <option value={String(season.year)}>{season.year}</option>
+      {#each seasons as season}
+        <option value={String(season)}>{season}</option>
       {/each}
     </select>
-    {#each seasons as season (season.year)}
-      <a class="ghost-link" href={resolve('/seasons/[year]', { year: String(season.year) })}>
-        {season.year}
+    {#each seasons as season}
+      <a class="ghost-link" href={resolve('/seasons/[year]', { year: String(season) })}>
+        {season}
       </a>
     {/each}
   </div>
