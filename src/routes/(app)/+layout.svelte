@@ -1,6 +1,5 @@
 <script>
   import '../../app.css';
-  import { goto } from '$app/navigation';
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
 
@@ -14,7 +13,7 @@
   const goToSeason = (event) => {
     const year = event.currentTarget.value;
     selectedYear = year;
-    if (year) goto(resolve('/seasons/[year]', { year }));
+    if (year) window.location.assign(resolve('/seasons/[year]', { year }));
   };
 </script>
 
@@ -25,6 +24,7 @@
 <nav>
   <div><a href={resolve('/')}>Home</a></div>
   <div>
+    <span>Season</span>
     <select bind:value={selectedYear} onchange={goToSeason} aria-label="Season">
       <option value="" disabled>Select season</option>
       {#each seasons as season}
