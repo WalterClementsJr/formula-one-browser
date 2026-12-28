@@ -7,16 +7,17 @@ class RepoDriver {
 
   async getDriversStanding(year) {
     const st = this.db.prepare(`
-      select
-      d.*,
-      co.alpha2_code,
-      co.name as "country_name",
-      sds.position_number,
-      sds.points
-      from season_driver_standing sds
-      join driver d on d.id=sds.driver_id
-      JOIN country co on co.id = d.nationality_country_id
-      where sds.year=?
+select
+  d.*,
+  co.alpha2_code,
+  co.name as country_name,
+  sd.position_number,
+  sd.total_points as points
+from season_driver sd
+join driver d on d.id = sd.driver_id
+join country co on co.id = d.nationality_country_id
+where sd.year = ?
+order by sd.position_number nulls last, sd.total_points desc;
     `);
     return st.all(year);
   }
@@ -34,14 +35,6 @@ class RepoDriver {
     return stmt.get(id);
   }
 
-  async getAllIds() {
-    const stmt = this.db.prepare(`
-      SELECT id FROM driver
-      ORDER BY id
-    `);
-    return stmt.all().map((row) => row.id);
-  }
-
   async getFirstAndLatestGrandPrix(driverId) {
     const stmt = this.db.prepare(`
       select
@@ -50,6 +43,8 @@ class RepoDriver {
       r.round,
       r.official_name,
       r.date,
+      r.year,
+      gp.short_name,
       rd.position_text,
       rd.position_number
       from race_data rd
@@ -60,6 +55,7 @@ class RepoDriver {
         where driver_id = @driverId and type = 'QUALIFYING_RESULT'
       ) m
         on rd.race_id in (m.mn, m.mx)
+      join grand_prix gp on gp.id=r.grand_prix_id
       where rd.driver_id = @driverId and rd.type = 'QUALIFYING_RESULT'
       order by rd.race_id
     `);

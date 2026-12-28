@@ -29,7 +29,10 @@ class RepoConstructor {
 
   async getFirstAndLatestGrandPrix(constructorId) {
     const stmt = this.db.prepare(`
-      select r.official_name, rd.*
+      select
+        r.official_name,
+        r.year,
+        gp.short_name
       from race_data rd
       join race r on r.id = rd.race_id
       join (
@@ -38,6 +41,7 @@ class RepoConstructor {
         where constructor_id=@constructorId
           and type='QUALIFYING_RESULT'
       ) m on rd.race_id in (m.mn, m.mx) and m.constructor_id=rd.constructor_id
+      join grand_prix gp on gp.id=r.grand_prix_id
       where rd.type = 'QUALIFYING_RESULT'
       order by rd.race_id
     `);

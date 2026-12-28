@@ -14,7 +14,7 @@ class RepoSeason {
 
   async getDriverOfEntrantYear(entrantId, year) {
     const stmt = this.db.prepare(`
-      -- gather drivers that participated in races from that year
+      /** gather drivers that participated in races from that year **/
       with dnumber as (
         select
         * from (
@@ -26,12 +26,12 @@ class RepoSeason {
           from race_data rd
           join race r on r.id=rd.race_id
           where r.year=@year
-          group by driver_number
+          group by driver_id, driver_number
           order by driver_id
         ) as t
         where t.rn=1
       )
-      -- join to get driver data
+      /** join to get driver data **/
       select
       d.*,
       c.alpha2_code,
@@ -50,16 +50,10 @@ class RepoSeason {
     return stmt.all({ year, entrantId });
   }
 
-  async getNLatestSeasons(limit) {
-    const stmt = this.db.prepare(`
-      select * from season se limit ?
-    `);
-    return stmt.all(limit);
-  }
-
   async getAllSeasons() {
     const stmt = this.db.prepare(`
-      select * from season se
+      select *
+      from season se
     `);
     return stmt.all();
   }

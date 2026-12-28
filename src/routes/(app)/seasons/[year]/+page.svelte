@@ -9,6 +9,7 @@
   const year = $derived(page.params.year);
 
   const { data } = $props();
+  $inspect(data);
   const { constructorResults, races, entries, drivers } = $derived(data);
 
   const standingEntries = $derived(
@@ -60,7 +61,9 @@
                 {entry.entrant_name}
               </div>
             </td>
-            <td>{entry.constructor_name}</td>
+            <td>
+              <a href="/constructors/{entry.constructor_id}">{entry.constructor_name} </a>
+            </td>
             <td>
               <div class="split">
                 {#each entry.manufacturers as m}
@@ -128,7 +131,7 @@
         {#each races as race}
           <tr>
             <td class="numbered">{race.round}</td>
-            <td><a href="/races/{race.id}">{race.official_name}</a></td>
+            <td><a href="">{race.official_name}</a></td>
             <td>
               <HoverableElement
                 fetchFromUrl={`circuitspreview/${race.circuit.id}`}
@@ -161,6 +164,11 @@
             <Country country={race.circuit.country_name} alpha2={race.circuit.alpha2_code} />
             <br />
             <a title={race.circuit.place_name}>{race.circuit.ioc_code}</a>
+            <a
+              class="ghost-link"
+              href="/circuitspreview/{race.circuit.id}"
+              title={race.circuit.place_name}
+            ></a>
           </HoverableElement>
         </th>
       {/each}
@@ -232,7 +240,7 @@
                 <td rowspan={nOfRacers}>
                   <span class="line">
                     <Country country={entry.country_name} alpha2={entry.alpha2_code} />
-                    {entry.constructor_name}
+                    <a href="/constructors/{entry.constructor_id}">{entry.constructor_name}</a>
                   </span>
                 </td>
                 {#each races as race}
