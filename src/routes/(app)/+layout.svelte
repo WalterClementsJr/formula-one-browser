@@ -7,7 +7,7 @@
   let { children, data } = $props();
 
   const seasons = $derived(data.seasons);
-  let selectedYear = $derived(page.params.year ? String(page.params.year) : '');
+  let selectedYear = $derived(page.data.year ? String(page.data.year) : '');
 
   const goToSeason = (event) => {
     const year = event.currentTarget.value;

@@ -7,17 +7,17 @@ class RepoDriver {
 
   async getDriversStanding(year) {
     const st = this.db.prepare(`
-select
-  d.*,
-  co.alpha2_code,
-  co.name as country_name,
-  sd.position_number,
-  sd.total_points as points
-from season_driver sd
-join driver d on d.id = sd.driver_id
-join country co on co.id = d.nationality_country_id
-where sd.year = ?
-order by sd.position_number nulls last, sd.total_points desc;
+      select
+        d.*,
+        co.alpha2_code,
+        co.name as country_name,
+        sd.position_number,
+        sd.total_points as points
+      from season_driver sd
+      join driver d on d.id = sd.driver_id
+      join country co on co.id = d.nationality_country_id
+      where sd.year = ?
+      order by sd.position_number nulls last, sd.total_points desc;
     `);
     return st.all(year);
   }

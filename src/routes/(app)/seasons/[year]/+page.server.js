@@ -72,9 +72,10 @@ export async function load({ params }) {
 
   return {
     title: `${params.year} Formula One season`,
+    year,
     entries,
     races,
-    drivers,
+    drivers: drivers.filter((d) => Object.values(d.results).length > 0),
     constructorResults,
   };
 }
