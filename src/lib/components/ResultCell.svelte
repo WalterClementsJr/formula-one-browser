@@ -1,22 +1,27 @@
 <script>
-  let { position, isPole, isFastest, sprintPosition } = $props();
+  let { isEmpty, position, isPole, isFastest, sprintPosition } = $props();
 
   let style = '';
   let display = position;
-  let superscript = sprintPosition;
 
-let title;
-const code = {
-  "EX": "Excluded",
-  "NC": "Not Classified",
-  "DSQ": "Disqualified",
-  "PL": "Not a standard F1 finish‑status code",
-  "DNF": "Did Not Finish",
-  "DNS": "Did Not Start",
-  "DNQ": "Did Not Qualify",
-  "DNPQ": "Did Not Pre‑Qualify",
-  "DNP": "Did Not Practice"
-}
+  let title;
+  const code = {
+    EX: 'Excluded',
+    NC: 'Not Classified',
+    DSQ: 'Disqualified',
+    PL: 'Not a standard F1 finish‑status code',
+    DNF: 'Did Not Finish',
+    DNS: 'Did Not Start',
+    DNQ: 'Did Not Qualify',
+    DNPQ: 'Did Not Pre‑Qualify',
+    DNP: 'Did Not Practice',
+  };
+
+  const badges = [
+    { show: isPole, label: 'P', title: 'Pole' },
+    { show: isFastest, label: 'F', title: 'Fastest lap' },
+    { show: sprintPosition, label: sprintPosition, title: '' },
+  ];
 
   if (Number(position)) {
     if (position === 1) {
@@ -51,24 +56,33 @@ const code = {
   }
 </script>
 
-<td class="{style}">
-<span class="line" title={title}>{display}
-{#if isPole}
-  <sup title="Pole">P</sup>
+{#if isEmpty}
+  <td class="position-dns" title="Did not enter"></td>
+{:else}
+  <td class={style}>
+    <!-- else content here -->
+    <span class="line" {title}>
+      {display}
+      {#each badges as { show, label, title }}
+        {#if show}
+          <sup {title}>{label}</sup>
+        {/if}
+      {/each}
+    </span>
+  </td>
 {/if}
-{#if isFastest}
-  <sup title="Fastest lap">F</sup>
-{/if}
-{#if superscript}
-  <sup title="">{superscript}</sup>
-{/if}
-</span>
-</td>
 
 <style>
+  td {
+    text-align: center;
+    padding: 0.1rem 0.3rem;
+  }
   span sup {
     font-weight: bold;
     text-decoration: underline;
+  }
+  span {
+    font-size: 0.9em;
   }
 
   .position-gold {

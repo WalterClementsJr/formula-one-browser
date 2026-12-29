@@ -2,6 +2,51 @@
   let { anchor, id, open, onEnter, onLeave, children } = $props();
 
   let root;
+  let orientation = $state('landscape');
+  let tooltipSize = $state(null);
+
+  $effect(() => {
+    if (!root) return;
+
+    let img;
+    let onLoad;
+
+    const updateOrientation = () => {
+      const next = root.querySelector('img');
+      if (!next || next === img) return;
+
+      if (img && onLoad) img.removeEventListener('load', onLoad);
+      img = next;
+      onLoad = () => {
+        if (!img.naturalWidth || !img.naturalHeight) return;
+        const maxImageSize = 300;
+        const scale = Math.min(
+          1,
+          maxImageSize / img.naturalWidth,
+          maxImageSize / img.naturalHeight,
+        );
+        const width = Math.round(img.naturalWidth * scale);
+        const height = Math.round(img.naturalHeight * scale);
+        // we want to increase the threshold of a portrait so it would not look funny when stretch vertically
+        const isPortrait = height / width > 0.8;
+
+        orientation = isPortrait ? 'portrait' : 'landscape';
+        tooltipSize = isPortrait ? { width: width * 2.2, height } : { width, height: height * 1.8 };
+      };
+
+      if (img.complete) onLoad();
+      else img.addEventListener('load', onLoad);
+    };
+
+    updateOrientation();
+    const observer = new MutationObserver(updateOrientation);
+    observer.observe(root, { childList: true, subtree: true });
+
+    return () => {
+      observer.disconnect();
+      if (img && onLoad) img.removeEventListener('load', onLoad);
+    };
+  });
 
   const positionTooltip = () => {
     if (!root || !anchor) return;
@@ -49,7 +94,11 @@
   bind:this={root}
   role="tooltip"
   class="tooltip-box"
+  class:portrait={orientation === 'portrait'}
+  class:landscape={orientation === 'landscape'}
   class:open
+  style:width={tooltipSize ? `${tooltipSize.width}px` : null}
+  style:height={tooltipSize ? `${tooltipSize.height}px` : null}
   onmouseenter={onEnter}
   onmouseleave={onLeave}
 >
@@ -64,11 +113,11 @@
     z-index: 10;
     box-sizing: border-box;
     width: min(440px, calc(100vw - 16px));
-    max-height: min(400px, calc(100vh - 16px));
+    max-width: calc(100vw - 16px);
+    max-height: calc(100vh - 16px);
     overflow-x: hidden;
     overflow-y: auto;
     overscroll-behavior: contain;
-    padding: 6px 10px;
     background-color: #ffffff;
     color: black;
     font-size: 0.8rem;
@@ -85,7 +134,19 @@
     pointer-events: auto;
     opacity: 1;
     visibility: visible;
-    border: 1px solid black;
+    box-shadow: 0 0 0 1px black;
     border-radius: 5px;
+  }
+
+  .tooltip-box :global(.tooltip-content) {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .tooltip-box.landscape :global(.tooltip-content) {
+    flex-direction: column;
+    align-items: stretch;
   }
 </style>

@@ -1,4 +1,6 @@
 <script>
+  import PreviewCard from './PreviewCard.svelte';
+
   const { driver, imageSrc } = $props();
 
   let trophyList = $derived.by(() => {
@@ -25,14 +27,9 @@
   });
 </script>
 
-<div class="tooltip-card">
-  <div class="">
-    <img class="tooltip-image" src={imageSrc} alt={driver.name} />
-    <div class="tooltip-text">
-      <p>
-        <b>{driver.name}</b>, from {driver.country_name} currently racing for TODO.<br />
-        {trophyList}
-      </p>
-    </div>
-  </div>
-</div>
+<PreviewCard {imageSrc} imageAlt={driver.name}>
+  <p>
+    <b>{driver.name}</b>, from {driver.country_name}.<br />
+    {trophyList}
+  </p>
+</PreviewCard>

@@ -1,16 +1,91 @@
 <script>
   import '../../app.css';
+  import { resolve } from '$app/paths';
+  import { page } from '$app/state';
 
-  let { children } = $props();
+  let { children, data } = $props();
+
+  const seasons = $derived(data.seasons);
+  $inspect(seasons);
+
+  let selectedYear = $derived(page.data.year ? String(page.data.year) : '');
+
+  const goToSeason = (event) => {
+    const year = event.currentTarget.value;
+    selectedYear = year;
+    if (year) window.location.assign(resolve('/seasons/[year]', { year }));
+  };
 </script>
 
-<head>
+<svelte:head>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-</head>
+</svelte:head>
 
 <nav>
-  <a href="/">Home</a>
-  <a href="/seasons">Seasons</a>
+  <div><a href={resolve('/')}>Home</a></div>
+  <div>
+    <span>Season</span>
+    <select bind:value={selectedYear} onchange={goToSeason} aria-label="Season">
+      <option value="" disabled>Select season</option>
+      {#each seasons as season}
+        <option value={String(season)}>{season}</option>
+      {/each}
+    </select>
+    {#each seasons as season}
+      <a class="ghost-link" href={resolve('/seasons/[year]', { year: String(season) })}>
+        {season}
+      </a>
+    {/each}
+  </div>
 </nav>
 
 {@render children()}
+
+<style>
+  nav {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.75rem 1.25rem;
+    margin: 1rem;
+    border: 1px solid #d0d5dd;
+    border-radius: 0.5rem;
+    background: #fff;
+  }
+
+  nav > div {
+    display: flex;
+    align-items: center;
+    gap: 0.75rem;
+  }
+
+  nav a {
+    color: #1d2939;
+    text-decoration: none;
+    padding-bottom: 2px;
+    border-bottom: 2px solid transparent;
+    transition:
+      color 0.15s ease,
+      border-color 0.15s ease;
+  }
+
+  nav a:hover {
+    color: #e10600;
+    border-bottom-color: #e10600;
+    outline: none;
+    font-weight: inherit;
+  }
+
+  nav select {
+    color: #1d2939;
+    border: 1px solid #d0d5dd;
+    border-radius: 0.4rem;
+  }
+
+  nav select:hover,
+  nav select:focus {
+    border-color: #98a2b3;
+    outline: none;
+    font-weight: inherit;
+  }
+</style>

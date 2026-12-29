@@ -6,11 +6,22 @@ import { Utils } from '#lib/services/Utils.js';
 
 export const prerender = true;
 
-const getEntrantsAndDriversFromSeason = async function (year) {
+const getEntrantsFromSeason = async function (year) {
   return await repoSeason.getEntrantDataInSeason(year).then(async (teams) => {
     await Promise.all(
       teams.map(async (team) => {
         team.drivers = await repoSeason.getDriverOfEntrantYear(team.entrant_id, year);
+
+        team.chassis = await Promise.all(
+          (team.chassis_ids ?? '').split(',').map(async (id) => {
+            return await repoMisc.getChassis(id);
+          }),
+        );
+        team.manufacturers = await Promise.all(
+          (team.manufacturer_ids ?? '').split(',').map(async (id) => {
+            return await repoMisc.getManufacturer(id);
+          }),
+        );
       }),
     );
     return teams;
@@ -33,21 +44,38 @@ const getCalendar = async function (year) {
 
 export async function load({ params }) {
   const year = params.year;
-  const entries = await getEntrantsAndDriversFromSeason(year);
+  const entries = await getEntrantsFromSeason(year);
+  const entriesMap = {};
+  entries.map((e) => {
+    entriesMap[e.id] = e;
+  });
   const races = await getCalendar(year);
   const drivers = await repoDriver.getDriversStanding(year);
 
+  const constructorResults = {};
+  // load driver and constructor race result
   await drivers.map(async (driver) => {
     driver.results = {};
     await repoSeason.getDriverResultInYear(driver.id, year).then((results) => {
-      results.map((result) => (driver.results[result.id] = result));
+      results.map((result) => {
+        driver.results[result.id] = result;
+        driver.results[result.id] = result;
+
+        const conId = result.constructor_id;
+
+        constructorResults[conId] ??= {};
+        constructorResults[conId][result.id] ??= [];
+        constructorResults[conId][result.id].push(result);
+      });
     });
   });
 
   return {
     title: `${params.year} Formula One season`,
+    year,
     entries,
     races,
-    drivers,
+    drivers: drivers.filter((d) => Object.values(d.results).length > 0),
+    constructorResults,
   };
 }

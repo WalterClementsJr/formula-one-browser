@@ -11,8 +11,10 @@ class RepoSeason {
      */
     this.db = db;
   }
+
   async getDriverOfEntrantYear(entrantId, year) {
     const stmt = this.db.prepare(`
+      /** gather drivers that participated in races from that year **/
       with dnumber as (
         select
         * from (
@@ -24,12 +26,12 @@ class RepoSeason {
           from race_data rd
           join race r on r.id=rd.race_id
           where r.year=@year
-          group by driver_number
+          group by driver_id, driver_number
           order by driver_id
         ) as t
         where t.rn=1
       )
-
+      /** join to get driver data **/
       select
       d.*,
       c.alpha2_code,
@@ -48,42 +50,73 @@ class RepoSeason {
     return stmt.all({ year, entrantId });
   }
 
-  async getNLatestSeasons(limit) {
-    const stmt = this.db.prepare(`
-      select * from season se limit ?
-    `);
-    return stmt.all(limit);
-  }
-
   async getAllSeasons() {
     const stmt = this.db.prepare(`
-      select * from season se
+      select *
+      from season se
+      order by year desc
     `);
-    return stmt.all();
+    return stmt.all().map((y) => y.year);
   }
 
   async getEntrantDataInSeason(year) {
     const stmt = this.db.prepare(`
-      select
-      e.id as 'entrant_id',
-      e.name as 'entrant_name',
-      se.year,
-      se.country_id,
-      c.alpha2_code,
-      c.name as "country_name",
-      con.id as 'constructor_id',
-      con.full_name as 'constructor_full_name',
-      chassis.full_name as 'chassis_full_name'
-      from season_entrant se
-      join season_entrant_chassis sec on se.entrant_id = sec.entrant_id and se.year = sec.year
-      join season_entrant_constructor secon on secon.entrant_id = se.entrant_id and se.year = secon.year
-      join constructor con on secon.constructor_id = con.id
-      join entrant e on se.entrant_id = e.id
-      join country c on c.id = se.country_id
-      join chassis on chassis.id=sec.chassis_id
-      where se.year=?
+      WITH
+        cconstructors AS (
+          SELECT
+            e.id AS 'entrant_id',
+            GROUP_CONCAT(DISTINCT secon.engine_manufacturer_id) AS "manufacturer_ids",
+            con.id AS 'constructor_id',
+            con.name AS 'constructor_name'
+          FROM
+            season_entrant se
+            JOIN season_entrant_constructor secon ON secon.entrant_id = se.entrant_id AND secon.year = @year
+            JOIN constructor con ON secon.constructor_id = con.id
+            JOIN entrant e ON se.entrant_id = e.id
+          WHERE
+            se.year = @year
+          GROUP BY
+            e.id
+        ),
+        cchassis AS (
+          SELECT
+            e.id AS 'entrant_id',
+            Group_concat(DISTINCT sec.chassis_id) AS chassis_ids
+          FROM
+            season_entrant se
+            JOIN entrant e ON se.entrant_id = e.id
+            JOIN season_entrant_chassis sec ON se.entrant_id = sec.entrant_id
+            AND se.year = sec.year
+          WHERE
+            se.year = @year
+          GROUP BY
+            e.id
+        )
+      SELECT
+        e.id AS 'entrant_id',
+        e.name AS 'entrant_name',
+        con.manufacturer_ids,
+        con.constructor_id,
+        con.constructor_name,
+        chas.chassis_ids,
+        se.year,
+        se.country_id,
+        c.alpha2_code,
+        c.name AS "country_name",
+        scs.position_number,
+        scs.points
+      FROM
+        season_entrant se
+        JOIN cchassis chas ON se.entrant_id = chas.entrant_id
+        JOIN cconstructors con ON con.entrant_id = se.entrant_id
+        JOIN entrant e ON se.entrant_id = e.id
+        JOIN country c ON c.id = se.country_id
+        JOIN season_constructor_standing scs ON scs.constructor_id = con.constructor_id AND scs.year = @year
+      WHERE
+        se.year = @year
+      ORDER BY con.constructor_id
     `);
-    return stmt.all(year);
+    return stmt.all({ year });
   }
 
   // get all race result of driver
@@ -94,10 +127,11 @@ class RepoSeason {
       rd.position_number,
       rd.position_text,
       rd.race_pole_position,
+      rd.constructor_id,
       rdlap.position_number as "position_fastest_lap"
       from race r
       join race_data rd on r.id=rd.race_id and rd.type='RACE_RESULT'
-      join race_data rdlap on r.id=rdlap.race_id and rdlap.type='FASTEST_LAP' and rd.driver_id=rdlap.driver_id
+      left join race_data rdlap on r.id=rdlap.race_id and rdlap.type='FASTEST_LAP' and rd.driver_id=rdlap.driver_id
       where rd.driver_id=?
       and r.year=?
       order by r.id

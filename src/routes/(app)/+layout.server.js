@@ -1,10 +1,10 @@
 import { repoSeason } from '#lib/services/RepoSeason.js';
-import { ENV } from '$app/env/private';
+import { ENV } from '$app/env/public';
 
 let seasons = await repoSeason.getAllSeasons();
 // shorten build time
-seasons = ENV == 'dev' ? seasons.slice(-5) : seasons;
+seasons = ENV == 'dev' ? seasons.slice(0, 5) : seasons;
 
-export async function load() {
+export function load() {
   return { seasons };
 }
