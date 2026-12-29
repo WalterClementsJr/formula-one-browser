@@ -1,6 +1,7 @@
 <script>
   import Country from '#lib/components/Country.svelte';
   import { Utils } from '#lib/services/Utils.js';
+  import { resolve } from '$app/paths';
 
   let { data } = $props();
 
@@ -52,7 +53,9 @@
         {/if}
         <div>
           <dt>Last team</dt>
-          <dd><a href="/constructors/{lastTeam.id}">{lastTeam?.full_name}</a></dd>
+          <dd>
+            <a href={resolve('/constructors/[id]', { id: lastTeam.id })}>{lastTeam?.full_name}</a>
+          </dd>
         </div>
       </dl>
     </div>
@@ -85,7 +88,8 @@
       <dd>
         {#each meta.constructorHistory as con, i}
           {#if i > 0},
-          {/if} <a href="/constructors/{con.id}">{con.name}</a> <span>({con.tenure})</span>
+          {/if} <a href={resolve('/constructors/[id]', { id: con.id })}>{con.name}</a>
+          <span>({con.tenure})</span>
         {/each}
       </dd>
     </div>

@@ -33,7 +33,6 @@ export default defineConfig({
           if (/\.(png|jpe?g|gif|webp|svg|avif)$/i.test(path)) {
             return;
           }
-
           // otherwise fail the build
           throw new Error(message);
         },
