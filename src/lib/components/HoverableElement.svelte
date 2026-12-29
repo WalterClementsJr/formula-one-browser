@@ -7,8 +7,9 @@
   let { children, id, fetchFromUrl } = $props();
 
   let hover = $state(false);
-  let html = $state();
+  let html = $state('');
   let trigger = $state();
+  let contentReady = $state(false);
 
   let timer;
 
@@ -16,7 +17,7 @@
     clearTimeout(timer);
     timer = setTimeout(() => {
       hover = true;
-      timer = null;
+      loadContent();
     }, 400);
   };
 
@@ -34,11 +35,36 @@
     hover = true;
   };
 
-  $effect(async () => {
-    if (hover && html === undefined) {
-      html = await getPreviewData(fetchFromUrl);
-    }
-  });
+  let loading = false;
+
+  const loadContent = async () => {
+    if (loading || contentReady) return;
+    loading = true;
+    const text = await getPreviewData(fetchFromUrl);
+    html = text;
+    await waitForImages(text);
+    contentReady = true;
+    loading = false;
+  };
+
+  const waitForImages = async function (htmlText) {
+    const doc = new DOMParser().parseFromString(htmlText, 'text/html');
+    const imgs = doc.querySelectorAll('img');
+    if (imgs.length === 0) return;
+    await Promise.all(
+      Array.from(imgs).map((img) => {
+        const src = img.getAttribute('src');
+        if (!src) return Promise.resolve();
+        return new Promise((resolve) => {
+          const preload = new Image();
+          preload.addEventListener('load', resolve, { once: true });
+          preload.addEventListener('error', resolve, { once: true });
+          preload.src = src;
+          if (preload.complete) resolve();
+        });
+      }),
+    );
+  };
 
   const getPreviewData = async function (url) {
     return await fetch(resolve(`/${url}`))
@@ -49,7 +75,7 @@
         return res.text();
       })
       .catch((err) => {
-        console.err(err);
+        console.error(err);
         return `<h1>No Data</h1>`;
       });
   };
@@ -71,7 +97,7 @@
   <CustomTooltip
     anchor={trigger}
     id="tooltip-{id}"
-    open={hover}
+    open={hover && contentReady}
     onEnter={handleTooltipEnter}
     onLeave={handleMouseLeave}
   >
