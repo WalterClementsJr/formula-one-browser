@@ -1,5 +1,6 @@
 <script>
   import PreviewCard from './PreviewCard.svelte';
+  import { asset } from '$app/paths';
 
   const { driver, imageSrc } = $props();
 
@@ -27,7 +28,7 @@
   });
 </script>
 
-<PreviewCard {imageSrc} imageAlt={driver.name}>
+<PreviewCard imageSrc={asset(imageSrc.slice(1))} imageAlt={driver.name}>
   <p>
     <b>{driver.name}</b>, from {driver.country_name}.<br />
     {trophyList}
