@@ -10,7 +10,6 @@
   const year = $derived(page.params.year);
 
   const { data } = $props();
-  $inspect(data);
   const { constructorResults, races, entries, drivers } = $derived(data);
 
   const standingEntries = $derived(

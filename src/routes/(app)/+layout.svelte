@@ -6,7 +6,6 @@
   let { children, data } = $props();
 
   const seasons = $derived(data.seasons);
-  $inspect(seasons);
 
   let selectedYear = $derived(page.data.year ? String(page.data.year) : '');
 

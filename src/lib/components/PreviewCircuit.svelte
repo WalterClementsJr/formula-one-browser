@@ -1,7 +1,7 @@
-<!-- TODO: load from markdown scripting -->
 <script>
   import Country from './Country.svelte';
   import PreviewCard from './PreviewCard.svelte';
+
   import { asset } from '$app/paths';
 
   const { circuit, imageSrc } = $props();
