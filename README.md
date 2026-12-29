@@ -1,1 +1,1 @@
-Another static Formula 1 data dump.
+[Another static site](https://walterclementsjr.github.io/formula-one-browser).

@@ -6,7 +6,6 @@
   let { children, data } = $props();
 
   const seasons = $derived(data.seasons);
-  $inspect(seasons);
 
   let selectedYear = $derived(page.data.year ? String(page.data.year) : '');
 
@@ -18,7 +17,7 @@
 </script>
 
 <svelte:head>
-  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/svg+xml" href={resolve('/favicon.svg')} />
 </svelte:head>
 
 <nav>

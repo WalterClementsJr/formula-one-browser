@@ -1,5 +1,6 @@
 <script>
   import CustomTooltip from './CustomTooltip.svelte';
+  import { resolve } from '$app/paths';
 
   // @content: displayed text
   // @previewUrl: url to find the tooltip content
@@ -40,7 +41,7 @@
   });
 
   const getPreviewData = async function (url) {
-    return await fetch(`/${url}`)
+    return await fetch(resolve(`/${url}`))
       .then((res) => {
         if (!res.ok) {
           return `<h1>No Data</h1>`;

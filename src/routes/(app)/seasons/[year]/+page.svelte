@@ -5,11 +5,11 @@
   import Driver from '#lib/components/Driver.svelte';
   import HoverableElement from '#lib/components/HoverableElement.svelte';
   import Circuit from '#lib/components/Circuit.svelte';
+  import { resolve } from '$app/paths';
 
   const year = $derived(page.params.year);
 
   const { data } = $props();
-  $inspect(data);
   const { constructorResults, races, entries, drivers } = $derived(data);
 
   const standingEntries = $derived(
@@ -62,7 +62,9 @@
               </div>
             </td>
             <td>
-              <a href="/constructors/{entry.constructor_id}">{entry.constructor_name} </a>
+              <a href={resolve('/constructors/[id]', { id: entry.constructor_id })}>
+                {entry.constructor_name}
+              </a>
             </td>
             <td>
               <div class="split">
@@ -131,7 +133,11 @@
         {#each races as race}
           <tr>
             <td class="numbered">{race.round}</td>
-            <td><a href="">{race.official_name}</a></td>
+            <td>
+              <a href={resolve('/circuitspreview/[id]', { id: race.circuit.id })}>
+                {race.official_name}
+              </a>
+            </td>
             <td>
               <HoverableElement
                 fetchFromUrl={`circuitspreview/${race.circuit.id}`}
@@ -166,7 +172,7 @@
             <a title={race.circuit.place_name}>{race.circuit.ioc_code}</a>
             <a
               class="ghost-link"
-              href="/circuitspreview/{race.circuit.id}"
+              href={resolve('/circuitspreview/[id]', { id: race.circuit.id })}
               title={race.circuit.place_name}
             ></a>
           </HoverableElement>
@@ -240,7 +246,9 @@
                 <td rowspan={nOfRacers}>
                   <span class="line">
                     <Country country={entry.country_name} alpha2={entry.alpha2_code} />
-                    <a href="/constructors/{entry.constructor_id}">{entry.constructor_name}</a>
+                    <a href={resolve('/constructors/[id]', { id: entry.constructor_id })}>
+                      {entry.constructor_name}
+                    </a>
                   </span>
                 </td>
                 {#each races as race}

@@ -25,15 +25,15 @@ export default defineConfig({
       }),
       paths: {
         base: process.argv.includes('dev') ? '' : process.env.BASE_PATH,
+        relative: false,
       },
       prerender: {
         handleUnseenRoutes: 'warn',
         handleHttpError: ({ path, message }) => {
-          // ignore deliberate link to shiny 404 page
+          // ignore deliberate link to 404 page
           if (/\.(png|jpe?g|gif|webp|svg|avif)$/i.test(path)) {
             return;
           }
-
           // otherwise fail the build
           throw new Error(message);
         },
