@@ -24,10 +24,14 @@ export async function load({ params }) {
     : '/imgs/drivers/generic.jpg';
 
   return {
-    title: driver.name,
-    driver,
-    firstGrandPrix: grandPrix[0] ?? null,
-    latestGrandPrix: grandPrix[grandPrix.length - 1] ?? null,
+    title: `${driver.name} - ${driver.abbreviation}`,
+    meta: {
+      driver,
+      firstGrandPrix: grandPrix[0] ?? null,
+      latestGrandPrix: grandPrix[grandPrix.length - 1] ?? null,
+      seasonCount: await repoDriver.getDriverParticipation(params.id),
+      constructorHistory: await repoDriver.getDriverConstructorHistory(params.id),
+    },
     content,
     imageSrc,
   };

@@ -22,15 +22,15 @@
     {/if}
 
     <div class="driver-details">
-      <h1>
-        <Country country={constructor.country_name} alpha2={constructor.alpha2_code} />
-        {constructor.name}
-      </h1>
+      <h1>{constructor.name}</h1>
 
       <dl class="driver-facts">
         <div>
           <dt>Nationality</dt>
-          <dd>{constructor.country_name}</dd>
+          <dd>
+            <Country country={constructor.country_name} alpha2={constructor.alpha2_code} />
+            {constructor.country_name}
+          </dd>
         </div>
         <div>
           <dt>Highest Result</dt>

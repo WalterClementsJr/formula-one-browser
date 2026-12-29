@@ -5,6 +5,35 @@ class RepoDriver {
     this.db = db;
   }
 
+  async getDriverParticipation(driverId) {
+    const st = this.db.prepare(`
+      SELECT count(1) as count
+      FROM season_entrant_driver
+      WHERE driver_id = ?
+    `);
+    return st.get(driverId)?.count;
+  }
+
+  async getDriverConstructorHistory(driverId) {
+    const st = this.db.prepare(`
+      SELECT con.*, t.tenure
+      FROM constructor con
+      JOIN (
+        SELECT constructor_id,
+          CASE
+            WHEN MIN(year)=MAX(year) THEN CAST(MIN(year) AS VARCHAR)
+            ELSE CONCAT(MIN(year),' - ',MAX(year))
+          END
+          AS tenure
+        FROM season_entrant_driver
+        WHERE driver_id = ?
+        GROUP BY constructor_id
+      ) t ON con.id = t.constructor_id
+      ORDER BY t.tenure;
+    `);
+    return st.all(driverId);
+  }
+
   async getDriversStanding(year) {
     const st = this.db.prepare(`
       select
