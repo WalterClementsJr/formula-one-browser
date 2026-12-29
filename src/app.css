@@ -2,6 +2,16 @@ a {
   text-decoration: none;
 }
 
+a:where(:not([role='button'])) {
+  color: var(--color-progressive, #36c);
+  border-radius: 2px;
+  text-decoration: none;
+}
+
+a:where(:not([role='button'])):visited {
+  color: var(--color-visited, #6a60b0);
+}
+
 a.ghost-link {
   display: none;
 }
@@ -200,8 +210,7 @@ nav select:focus {
   display: flex;
   justify-content: space-between;
   align-items: baseline;
-  gap: 1rem;
-  padding: 0.35rem 0;
+  padding: 0.1rem 0;
   border-bottom: 1px solid #eaecf0;
 }
 
@@ -220,8 +229,6 @@ nav select:focus {
 }
 
 .driver-achievements dd {
-  font-weight: 600;
-  font-variant-numeric: tabular-nums;
 }
 
 @media (max-width: 720px) {
