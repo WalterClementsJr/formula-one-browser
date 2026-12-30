@@ -18,8 +18,7 @@ export async function load({ params }) {
   const content = getConstructorContent(params.id);
 
   const imageFile = resolve(process.cwd(), 'static', 'imgs', 'constructors', `${params.id}.jpg`);
-  const imageSrc =
-    asset(existsSync(imageFile) ? `imgs/constructors/${params.id}.jpg` : null) ?? null;
+  const imageSrc = existsSync(imageFile) ? `/imgs/constructors/${params.id}.jpg` : null;
 
   const championshipYears = await repoConstructor.getChampionshipYears(params.id);
 
@@ -29,7 +28,7 @@ export async function load({ params }) {
     firstGrandPrix: grandPrix[0] ?? null,
     latestGrandPrix: grandPrix[grandPrix.length - 1] ?? null,
     content,
-    imageSrc,
+    imageSrc: asset(imageSrc ?? ''),
     championshipYears,
   };
 }
