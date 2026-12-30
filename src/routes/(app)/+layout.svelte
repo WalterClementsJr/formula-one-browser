@@ -2,6 +2,7 @@
   import '../../app.css';
   import { resolve } from '$app/paths';
   import { page } from '$app/state';
+  import { goto } from '$app/navigation';
 
   let { children, data } = $props();
 
@@ -12,7 +13,7 @@
   const goToSeason = (event) => {
     const year = event.currentTarget.value;
     selectedYear = year;
-    if (year) window.location.assign(resolve('/seasons/[year]', { year }));
+    if (year) goto(resolve('/seasons/[year]', { year }));
   };
 </script>
 

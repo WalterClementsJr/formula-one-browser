@@ -205,12 +205,11 @@
               </HoverableElement>
             </td>
             {#each races as race}
+              {@const result = driver.results?.[race.id]}
               <ResultCell
-                isEmpty={driver.results?.[race.id] == undefined}
-                isPole={driver.results?.[race.id]?.race_pole_position == 1 ? true : false}
-                position={driver.results?.[race.id]?.position_number
-                  ? driver.results?.[race.id]?.position_number
-                  : driver.results?.[race.id]?.position_text}
+                isEmpty={result == undefined}
+                isPole={result?.race_pole_position == 1 ? true : false}
+                position={result?.position_number ? result?.position_number : result?.position_text}
                 isFastest={driver.result?.s[race.id]?.position_fastest_lap === 1}
               />
             {/each}

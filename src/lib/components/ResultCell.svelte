@@ -1,10 +1,8 @@
 <script>
   let { isEmpty, position, isPole, isFastest, sprintPosition } = $props();
 
-  let style = '';
-  let display = position;
+  const display = $derived(position);
 
-  let title;
   const code = {
     EX: 'Excluded',
     NC: 'Not Classified',
@@ -17,43 +15,31 @@
     DNP: 'Did Not Practice',
   };
 
-  const badges = [
+  const badges = $derived([
     { show: isPole, label: 'P', title: 'Pole' },
     { show: isFastest, label: 'F', title: 'Fastest lap' },
     { show: sprintPosition, label: sprintPosition, title: '' },
-  ];
+  ]);
 
-  if (Number(position)) {
-    if (position === 1) {
-      style = 'position-gold';
-    } else if (position === 2) {
-      style = 'position-silver';
-    } else if (position === 3) {
-      style = 'position-bronze';
-    } else if (position > 10) {
-      style = 'position-not-classified';
-    } else if (position > 3) {
-      style = 'position-midfield';
-    } else {
-      style = 'position-null';
-    }
-  } else {
-    title = code[display];
+  const title = $derived(Number(position) ? undefined : code[display]);
 
-    if (position === 'EX' || position === 'DSQ') {
-      style = 'position-black';
-    } else if (position === 'NC') {
-      style = 'position-not-classified';
-    } else if (position === 'DNQ' || position === 'DNPQ') {
-      style = 'position-not-qualifed';
-    } else if (position === 'DNF') {
-      style = 'position-retire';
-    } else if (position === 'DNS' || position === 'DNP') {
-      style = 'position-dns';
-    } else {
-      style = 'position-null';
+  const style = $derived.by(() => {
+    if (Number(position)) {
+      if (position === 1) return 'position-gold';
+      if (position === 2) return 'position-silver';
+      if (position === 3) return 'position-bronze';
+      if (position > 10) return 'position-not-classified';
+      if (position > 3) return 'position-midfield';
+      return 'position-null';
     }
-  }
+
+    if (position === 'EX' || position === 'DSQ') return 'position-black';
+    if (position === 'NC') return 'position-not-classified';
+    if (position === 'DNQ' || position === 'DNPQ') return 'position-not-qualifed';
+    if (position === 'DNF') return 'position-retire';
+    if (position === 'DNS' || position === 'DNP') return 'position-dns';
+    return 'position-null';
+  });
 </script>
 
 {#if isEmpty}
